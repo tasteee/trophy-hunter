@@ -1,0 +1,52 @@
+{
+  "area": "Comanche, Texas, with surrounding approaches",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://www.openstreetmap.org/copyright",
+  "source": "../comanche.osm",
+  "sourceUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=-98.658,31.868,-98.549,31.939",
+  "sourceBoundsWgs84": [
+    -98.658,
+    31.868,
+    -98.549,
+    31.939
+  ],
+  "cityBoundary": "https://www.openstreetmap.org/relation/9244626",
+  "vectorCoordinates": "WGS 84 longitude, latitude in degrees",
+  "suggestedGameProjection": "EPSG:26914 (NAD83 / UTM zone 14N, meters)",
+  "terrain": {
+    "file": "../comanche-terrain.tif",
+    "source": "USGS 3DEP",
+    "sourceUrl": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "crs": "EPSG:26914",
+    "pixelMeters": 3.364352
+  },
+  "layers": {
+    "roads.geojson": 511,
+    "paths.geojson": 40,
+    "buildings.geojson": 2470,
+    "water.geojson": 15,
+    "land-cover.geojson": 60,
+    "infrastructure.geojson": 50,
+    "points.geojson": 492,
+    "city-boundary.geojson": 1
+  },
+  "localRoutes": 16,
+  "completeTurnRestrictions": 5,
+  "coverage": {
+    "roadCenterlineSegments": 511,
+    "roadSegmentsWithLaneCount": 54,
+    "roadSegmentsWithWidth": 0,
+    "buildingsWithHeight": 0,
+    "buildingsWithLevels": 5,
+    "skippedPolygonRelations": []
+  },
+  "notes": [
+    "The source bounds contain the complete mapped city boundary and include roads approaching the city.",
+    "Source ways stay intact across the export edge to preserve road topology. Clip them to the game extent before generating meshes.",
+    "Road and path way features retain source node IDs so shared nodes can be used to identify intersections. A crossing in XY alone does not establish a connection.",
+    "Roads include service roads, private-access ways and tracks where mapped. Check access, vehicle and motorcycle tags when interpreting allowed routes.",
+    "Feature tags retain mapped widths, surfaces, lanes, one-way rules, bridge and tunnel markers, and building heights where available. The transport-relations file records local members of routes that may extend well beyond Comanche.",
+    "Compare against TxDOT and aerial imagery for street and sidewalk gaps. Fill in missing widths, building heights, facades, interiors and street furniture during map production."
+  ]
+}

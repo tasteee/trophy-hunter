@@ -1,0 +1,28 @@
+{
+  "name": "reindeer-trophy-hunter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.19.0",
+    "@tasteee/zest": "2.0.0-rc.1",
+    "@threlte/core": "^8.7.0",
+    "svelte": "^5.46.4",
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@types/three": "^0.183.0",
+    "geotiff": "^3.0.5",
+    "proj4": "^2.23.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0"
+  }
+}

@@ -1,0 +1,124 @@
+:root {
+  --game-sky: color-mix(in oklch, var(--surface-page) 79%, var(--accent-secondary));
+  --game-ground: color-mix(in oklch, var(--color-neutral-7) 87%, var(--accent-secondary));
+  font-family: var(--font-sans);
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.game {
+  position: relative;
+  height: 100dvh;
+  min-height: 320px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.viewport, .overlay { position: absolute; inset: 0; }
+.viewport canvas { display: block; }
+
+.overlay {
+  display: flex;
+  align-items: safe center;
+  overflow: auto;
+  padding: clamp(var(--space-4), 5vw, var(--space-20));
+  background: linear-gradient(90deg, var(--surface-scrim), transparent);
+}
+
+.panel {
+  width: min(100%, 32rem);
+  --z-card-padding: clamp(var(--space-4), 4vw, var(--space-8));
+  --z-card-bg: color-mix(in oklch, var(--surface-overlay) 95%, transparent);
+}
+
+.actions, .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.controls {
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+}
+
+.controls span { white-space: nowrap; }
+
+.hud-card {
+  --z-card-padding: var(--space-2) var(--space-3);
+  --z-card-bg: color-mix(in oklch, var(--surface-overlay) 94%, transparent);
+}
+
+.status {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-4);
+  right: var(--space-4);
+  pointer-events: none;
+}
+
+.status strong {
+  font: var(--font-weight-semibold) var(--font-size-sm)/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  transform: translate(-50%, -50%);
+  background: var(--text-strong);
+  box-shadow: 0 0 3px var(--surface-page);
+  pointer-events: none;
+}
+
+.prompt {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--space-6));
+  transform: translateX(-50%);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.render-error {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: var(--space-4);
+}
+
+.ride-hud {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  max-width: min(25rem, calc(61vw - var(--space-8)));
+  pointer-events: none;
+}
+
+.speed {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.speed strong {
+  color: var(--text-strong);
+  font: var(--font-weight-semibold) var(--font-size-2xl)/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.speed span {
+  margin-inline-start: var(--space-2);
+  color: var(--accent-spark-4);
+}
+
+@media (max-height: 520px), (max-width: 540px) {
+  .overlay { padding-top: var(--space-14); }
+  .status { top: var(--space-2); right: var(--space-2); }
+}

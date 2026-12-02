@@ -1,0 +1,447 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://www.openstreetmap.org/copyright",
+  "routes": [
+    {
+      "osmId": "139084",
+      "tags": {
+        "description": "US 67 (TX)",
+        "is_in:state": "TX",
+        "network": "US:US",
+        "ref": "67",
+        "route": "road",
+        "surface": "asphalt",
+        "symbol": "http://upload.wikimedia.org/wikipedia/commons/6/6c/US_67.svg",
+        "type": "route",
+        "wikidata": "Q2504331",
+        "wikipedia": "en:U.S. Route 67 in Texas"
+      },
+      "localWayIds": [
+        "106745026",
+        "117660461",
+        "20804132",
+        "20801835",
+        "1317790637",
+        "1317790636",
+        "20803045",
+        "1026425697",
+        "1026425696",
+        "172624493",
+        "763007149",
+        "172624490",
+        "172624492",
+        "763007158",
+        "763007159",
+        "763007157",
+        "763007150",
+        "734276283",
+        "1026425698",
+        "734276282",
+        "39408348",
+        "763007174",
+        "763007175",
+        "39408274"
+      ]
+    },
+    {
+      "osmId": "1515554",
+      "tags": {
+        "description": "Texas State Highway 36",
+        "network": "US:TX",
+        "ref": "36",
+        "route": "road",
+        "symbol": "https://upload.wikimedia.org/wikipedia/commons/3/36/Texas_36.svg",
+        "type": "route"
+      },
+      "localWayIds": [
+        "20803126",
+        "763009829",
+        "20803102",
+        "20803045",
+        "1317790636",
+        "1317790637",
+        "20801835",
+        "446934875",
+        "446934874",
+        "763030009",
+        "763030008",
+        "20804466"
+      ]
+    },
+    {
+      "osmId": "1617646",
+      "tags": {
+        "description": "Texas State Highway 16",
+        "network": "US:TX",
+        "ref": "16",
+        "route": "road",
+        "source": "survey",
+        "symbol": "http://upload.wikimedia.org/wikipedia/commons/4/47/Texas_16.svg",
+        "type": "route",
+        "wikidata": "Q2503654",
+        "wikipedia": "en:Texas State Highway 16"
+      },
+      "localWayIds": [
+        "20805768",
+        "20801851",
+        "763007173",
+        "763007172",
+        "20801830",
+        "20805790"
+      ]
+    },
+    {
+      "osmId": "1628538",
+      "tags": {
+        "description": "US 377 (TX)",
+        "is_in:state": "TX",
+        "network": "US:US",
+        "ref": "377",
+        "route": "road",
+        "symbol": "https://upload.wikimedia.org/wikipedia/commons/7/71/US_377.svg",
+        "type": "route",
+        "wikidata": "Q4816863",
+        "wikipedia": "en:U.S. Route 377"
+      },
+      "localWayIds": [
+        "106745026",
+        "117660461",
+        "20804132",
+        "20801835",
+        "1317790637",
+        "1317790636",
+        "20803045",
+        "1026425697",
+        "1026425696",
+        "172624493",
+        "763007149",
+        "172624490",
+        "172624492",
+        "763007157",
+        "763007159",
+        "763007158",
+        "763007150",
+        "734276283",
+        "1026425698",
+        "734276282",
+        "39408348",
+        "763007174",
+        "39408274",
+        "763007175"
+      ]
+    },
+    {
+      "osmId": "1973184",
+      "tags": {
+        "description": "Farm to Market Road 590",
+        "network": "US:TX:FM",
+        "ref": "590",
+        "route": "road",
+        "symbol": "https://upload.wikimedia.org/wikipedia/commons/5/50/Texas_FM_590.svg",
+        "type": "route",
+        "wikipedia": "en:Farm to Market Road 590"
+      },
+      "localWayIds": [
+        "1040969009",
+        "20804412"
+      ]
+    },
+    {
+      "osmId": "2758269",
+      "tags": {
+        "description": "Farm to Market Road 1689",
+        "network": "US:TX:FM",
+        "ref": "1689",
+        "route": "road",
+        "symbol": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Texas_FM_1689.svg",
+        "type": "route",
+        "wikidata": "Q16155744",
+        "wikipedia": "en:Farm to Market Road 1689"
+      },
+      "localWayIds": [
+        "205415404",
+        "20802262"
+      ]
+    },
+    {
+      "osmId": "2860711",
+      "tags": {
+        "description": "Farm to Market Road 2247",
+        "network": "US:TX:FM",
+        "ref": "2247",
+        "route": "road",
+        "symbol": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Texas_FM_2247.svg",
+        "type": "route",
+        "wikipedia": "en:Farm to Market Road 2247"
+      },
+      "localWayIds": [
+        "763040546",
+        "20805640",
+        "20803284",
+        "20802850"
+      ]
+    },
+    {
+      "osmId": "2860726",
+      "tags": {
+        "description": "Farm to Market Road 3381",
+        "network": "US:TX:FM",
+        "ref": "3381",
+        "route": "road",
+        "symbol": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Texas_FM_3381.svg",
+        "type": "route",
+        "wikipedia": "en:Farm to Market Road 3381"
+      },
+      "localWayIds": [
+        "215476292",
+        "763040556",
+        "763040558"
+      ]
+    },
+    {
+      "osmId": "8037515",
+      "tags": {
+        "name": "Farm to Market Road 2247 Spur",
+        "network": "US:TX:Spur",
+        "note": "signed as a Spur despite being officially an FM Spur",
+        "ref": "2247",
+        "route": "road",
+        "type": "route"
+      },
+      "localWayIds": [
+        "161998984"
+      ]
+    },
+    {
+      "osmId": "8815965",
+      "tags": {
+        "name": "Fort Worth & Rio Grande",
+        "operator": "Fort Worth and Western Railroad",
+        "route": "railway",
+        "type": "route"
+      },
+      "localWayIds": [
+        "763007164",
+        "1317790631",
+        "1317790630",
+        "763007165",
+        "328246555"
+      ]
+    },
+    {
+      "osmId": "12010730",
+      "tags": {
+        "cables": "3",
+        "frequency": "60",
+        "operator": "Oncor",
+        "operator:wikidata": "Q7092125",
+        "route": "power",
+        "type": "route",
+        "voltage": "345000"
+      },
+      "localWayIds": [
+        "171838228",
+        "632208847"
+      ]
+    },
+    {
+      "osmId": "12010745",
+      "tags": {
+        "cables": "3",
+        "frequency": "60",
+        "route": "power",
+        "type": "route",
+        "voltage": "345000"
+      },
+      "localWayIds": [
+        "171849029",
+        "171838228"
+      ]
+    },
+    {
+      "osmId": "12010927",
+      "tags": {
+        "cables": "3",
+        "frequency": "60",
+        "route": "power",
+        "type": "route",
+        "voltage": "69000"
+      },
+      "localWayIds": [
+        "507399210"
+      ]
+    },
+    {
+      "osmId": "12013011",
+      "tags": {
+        "cables": "3",
+        "frequency": "60",
+        "route": "power",
+        "type": "route",
+        "voltage": "138000"
+      },
+      "localWayIds": [
+        "507399207",
+        "507399215"
+      ]
+    },
+    {
+      "osmId": "12013012",
+      "tags": {
+        "cables": "3",
+        "frequency": "60",
+        "route": "power",
+        "type": "route",
+        "voltage": "138000"
+      },
+      "localWayIds": [
+        "171838228",
+        "340482187",
+        "340482204",
+        "884332345",
+        "20728481",
+        "507399215",
+        "507399214",
+        "507399213"
+      ]
+    },
+    {
+      "osmId": "12013013",
+      "tags": {
+        "cables": "3",
+        "frequency": "60",
+        "route": "power",
+        "type": "route",
+        "voltage": "138000"
+      },
+      "localWayIds": [
+        "171838228",
+        "20796821",
+        "340482204",
+        "340482185"
+      ]
+    }
+  ],
+  "restrictions": [
+    {
+      "osmId": "13743605",
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": "734276283",
+          "role": "from"
+        },
+        {
+          "type": "node",
+          "ref": "7129782178",
+          "role": "via"
+        },
+        {
+          "type": "way",
+          "ref": "763007152",
+          "role": "to"
+        }
+      ]
+    },
+    {
+      "osmId": "13743606",
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": "763007151",
+          "role": "from"
+        },
+        {
+          "type": "node",
+          "ref": "7129782178",
+          "role": "via"
+        },
+        {
+          "type": "way",
+          "ref": "763007152",
+          "role": "to"
+        }
+      ]
+    },
+    {
+      "osmId": "13743607",
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": "763007151",
+          "role": "from"
+        },
+        {
+          "type": "node",
+          "ref": "7129782178",
+          "role": "via"
+        },
+        {
+          "type": "way",
+          "ref": "734276283",
+          "role": "to"
+        }
+      ]
+    },
+    {
+      "osmId": "13743608",
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": "172624493",
+          "role": "from"
+        },
+        {
+          "type": "node",
+          "ref": "7128614144",
+          "role": "via"
+        },
+        {
+          "type": "way",
+          "ref": "179184240",
+          "role": "to"
+        }
+      ]
+    },
+    {
+      "osmId": "13743609",
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": "763007160",
+          "role": "from"
+        },
+        {
+          "type": "node",
+          "ref": "1895321202",
+          "role": "via"
+        },
+        {
+          "type": "way",
+          "ref": "1026425696",
+          "role": "to"
+        }
+      ]
+    }
+  ]
+}
