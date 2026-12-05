@@ -1,0 +1,2740 @@
+{
+ "version": 1,
+ "models": [
+  {
+   "kind": "sofa",
+   "name": "Sofa · Chesterfield",
+   "model": "sofas/sofa-chesterfield.glb",
+   "min": [
+    -1.142,
+    0,
+    -0.446
+   ],
+   "max": [
+    1.142,
+    0.919,
+    0.488
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Contemporary Open-End",
+   "model": "sofas/sofa-contemporary-open-end.glb",
+   "min": [
+    -1.108,
+    0,
+    -0.441
+   ],
+   "max": [
+    1.102,
+    0.83,
+    0.447
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Curved Channel",
+   "model": "sofas/sofa-curved-channel.glb",
+   "min": [
+    -1.109,
+    0,
+    -0.516
+   ],
+   "max": [
+    1.11,
+    0.848,
+    0.55
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Everyday Three-Seat",
+   "model": "sofas/sofa-everyday-three-seat.glb",
+   "min": [
+    -1.059,
+    0,
+    -0.423
+   ],
+   "max": [
+    1.06,
+    0.894,
+    0.474
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Family Chaise Sectional",
+   "model": "sofas/sofa-family-chaise-sectional.glb",
+   "min": [
+    -1.325,
+    0,
+    -0.408
+   ],
+   "max": [
+    1.319,
+    0.939,
+    1.259
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Futon",
+   "model": "sofas/sofa-futon.glb",
+   "min": [
+    -0.992,
+    0,
+    -0.417
+   ],
+   "max": [
+    0.992,
+    0.888,
+    0.436
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Low Modular Cloud",
+   "model": "sofas/sofa-low-modular-cloud.glb",
+   "min": [
+    -1.359,
+    0,
+    -0.568
+   ],
+   "max": [
+    1.359,
+    0.763,
+    0.559
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Mid-Century Three-Seat",
+   "model": "sofas/sofa-mid-century-three-seat.glb",
+   "min": [
+    -1.005,
+    0,
+    -0.414
+   ],
+   "max": [
+    1.005,
+    0.867,
+    0.397
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Rustic Mission",
+   "model": "sofas/sofa-rustic-mission.glb",
+   "min": [
+    -1.092,
+    0,
+    -0.429
+   ],
+   "max": [
+    1.092,
+    0.963,
+    0.45
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Sofa · Traditional Camelback",
+   "model": "sofas/sofa-traditional-camelback.glb",
+   "min": [
+    -1.051,
+    0,
+    -0.404
+   ],
+   "max": [
+    1.051,
+    1.125,
+    0.435
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Apartment Tuxedo",
+   "model": "loveseats/loveseat-apartment-tuxedo.glb",
+   "min": [
+    -0.74,
+    0,
+    -0.419
+   ],
+   "max": [
+    0.74,
+    0.766,
+    0.428
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Cane Gallery Settee",
+   "model": "loveseats/loveseat-cane-gallery-settee.glb",
+   "min": [
+    -0.777,
+    0,
+    -0.379
+   ],
+   "max": [
+    0.777,
+    0.859,
+    0.364
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Crescent Bouclé",
+   "model": "loveseats/loveseat-crescent-boucle.glb",
+   "min": [
+    -0.827,
+    0,
+    -0.435
+   ],
+   "max": [
+    0.827,
+    0.852,
+    0.446
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Deco Shell",
+   "model": "loveseats/loveseat-deco-shell.glb",
+   "min": [
+    -0.761,
+    0,
+    -0.417
+   ],
+   "max": [
+    0.761,
+    1.046,
+    0.411
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Everyday Rolled-Arm",
+   "model": "loveseats/loveseat-everyday-rolled-arm.glb",
+   "min": [
+    -0.815,
+    0,
+    -0.432
+   ],
+   "max": [
+    0.815,
+    0.908,
+    0.454
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Gothic Parlor Settee",
+   "model": "loveseats/loveseat-gothic-parlor-settee.glb",
+   "min": [
+    -0.735,
+    0,
+    -0.379
+   ],
+   "max": [
+    0.735,
+    1.11,
+    0.36
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Mid-Century Wood Frame",
+   "model": "loveseats/loveseat-mid-century-wood-frame.glb",
+   "min": [
+    -0.741,
+    0,
+    -0.411
+   ],
+   "max": [
+    0.741,
+    0.859,
+    0.392
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Overstuffed Motion",
+   "model": "loveseats/loveseat-overstuffed-motion.glb",
+   "min": [
+    -0.895,
+    0,
+    -0.47
+   ],
+   "max": [
+    0.895,
+    1.055,
+    0.512
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Rustic Blanket Bench",
+   "model": "loveseats/loveseat-rustic-blanket-bench.glb",
+   "min": [
+    -0.835,
+    0,
+    -0.371
+   ],
+   "max": [
+    0.835,
+    0.932,
+    0.41
+   ]
+  },
+  {
+   "kind": "sofa",
+   "name": "Loveseat · Slipcovered Cottage",
+   "model": "loveseats/loveseat-slipcovered-cottage.glb",
+   "min": [
+    -0.874,
+    0,
+    -0.494
+   ],
+   "max": [
+    0.875,
+    0.992,
+    0.515
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Cantilever Lounge",
+   "model": "armchairs/armchair-cantilever-lounge.glb",
+   "min": [
+    -0.388,
+    0,
+    -0.383
+   ],
+   "max": [
+    0.389,
+    0.872,
+    0.426
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Gothic Throne Accent",
+   "model": "armchairs/armchair-gothic-throne.glb",
+   "min": [
+    -0.377,
+    0,
+    -0.341
+   ],
+   "max": [
+    0.377,
+    1.344,
+    0.409
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Leather Club",
+   "model": "armchairs/armchair-leather-club.glb",
+   "min": [
+    -0.474,
+    0,
+    -0.436
+   ],
+   "max": [
+    0.474,
+    0.858,
+    0.475
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Mid-Century Sling",
+   "model": "armchairs/armchair-mid-century-sling.glb",
+   "min": [
+    -0.411,
+    0,
+    -0.405
+   ],
+   "max": [
+    0.411,
+    0.865,
+    0.416
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Oversized Beanbag",
+   "model": "armchairs/armchair-oversized-beanbag.glb",
+   "min": [
+    -0.55,
+    0,
+    -0.58
+   ],
+   "max": [
+    0.587,
+    0.936,
+    0.587
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Rattan Fan",
+   "model": "armchairs/armchair-rattan-fan.glb",
+   "min": [
+    -0.5,
+    0,
+    -0.317
+   ],
+   "max": [
+    0.5,
+    1.263,
+    0.422
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Swivel Barrel",
+   "model": "armchairs/armchair-swivel-barrel.glb",
+   "min": [
+    -0.489,
+    0,
+    -0.407
+   ],
+   "max": [
+    0.489,
+    0.892,
+    0.438
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Upholstered Reading",
+   "model": "armchairs/armchair-upholstered-reading.glb",
+   "min": [
+    -0.48,
+    0,
+    -0.466
+   ],
+   "max": [
+    0.48,
+    0.975,
+    0.487
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Wingback",
+   "model": "armchairs/armchair-wingback.glb",
+   "min": [
+    -0.404,
+    0,
+    -0.409
+   ],
+   "max": [
+    0.404,
+    1.192,
+    0.441
+   ]
+  },
+  {
+   "kind": "armchair",
+   "name": "Armchair · Wood Rocker",
+   "model": "armchairs/armchair-wood-rocker.glb",
+   "min": [
+    -0.355,
+    0,
+    -0.52
+   ],
+   "max": [
+    0.355,
+    1.202,
+    0.52
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Deco Mirrored Octagon",
+   "model": "coffee-tables/coffee-table-deco-mirrored-octagon.glb",
+   "min": [
+    -0.563,
+    0,
+    -0.344
+   ],
+   "max": [
+    0.563,
+    0.493,
+    0.344
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Glass Waterfall",
+   "model": "coffee-tables/coffee-table-glass-waterfall.glb",
+   "min": [
+    -0.571,
+    0,
+    -0.311
+   ],
+   "max": [
+    0.572,
+    0.455,
+    0.311
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Lift-Top Organizer",
+   "model": "coffee-tables/coffee-table-lift-top-organizer.glb",
+   "min": [
+    -0.626,
+    0,
+    -0.322
+   ],
+   "max": [
+    0.636,
+    0.483,
+    0.324
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Offset Nesting Pair",
+   "model": "coffee-tables/coffee-table-offset-nesting-pair.glb",
+   "min": [
+    -0.722,
+    0,
+    -0.347
+   ],
+   "max": [
+    0.668,
+    0.475,
+    0.484
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Rounded Triangle",
+   "model": "coffee-tables/coffee-table-rounded-triangle.glb",
+   "min": [
+    -0.412,
+    0,
+    -0.481
+   ],
+   "max": [
+    0.448,
+    0.481,
+    0.337
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Shaker Rectangle",
+   "model": "coffee-tables/coffee-table-shaker-rectangle.glb",
+   "min": [
+    -0.584,
+    0,
+    -0.323
+   ],
+   "max": [
+    0.584,
+    0.448,
+    0.323
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Worn Steamer Trunk",
+   "model": "coffee-tables/coffee-table-steamer-trunk.glb",
+   "min": [
+    -0.639,
+    0,
+    -0.336
+   ],
+   "max": [
+    0.639,
+    0.463,
+    0.359
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Fluted Stone Drum",
+   "model": "coffee-tables/coffee-table-stone-drum.glb",
+   "min": [
+    -0.456,
+    0,
+    -0.456
+   ],
+   "max": [
+    0.456,
+    0.48,
+    0.456
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Tree-Slab Trestle",
+   "model": "coffee-tables/coffee-table-tree-slab-trestle.glb",
+   "min": [
+    -0.687,
+    0,
+    -0.285
+   ],
+   "max": [
+    0.698,
+    0.493,
+    0.285
+   ]
+  },
+  {
+   "kind": "coffee-table",
+   "name": "Coffee Table · Upholstered Ottoman Table",
+   "model": "coffee-tables/coffee-table-upholstered-ottoman.glb",
+   "min": [
+    -0.543,
+    0,
+    -0.539
+   ],
+   "max": [
+    0.544,
+    0.548,
+    0.54
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Asymmetric Tripod",
+   "model": "side-tables/side-table-asymmetric-tripod.glb",
+   "min": [
+    -0.248,
+    0,
+    -0.278
+   ],
+   "max": [
+    0.275,
+    0.558,
+    0.205
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Gothic Quatrefoil",
+   "model": "side-tables/side-table-gothic-quatrefoil.glb",
+   "min": [
+    -0.27,
+    0,
+    -0.27
+   ],
+   "max": [
+    0.27,
+    0.657,
+    0.27
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Industrial Crate Cube",
+   "model": "side-tables/side-table-industrial-crate-cube.glb",
+   "min": [
+    -0.272,
+    0,
+    -0.249
+   ],
+   "max": [
+    0.272,
+    0.551,
+    0.245
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Marble Drink Ledge",
+   "model": "side-tables/side-table-marble-drink-ledge.glb",
+   "min": [
+    -0.297,
+    0,
+    -0.167
+   ],
+   "max": [
+    0.297,
+    0.57,
+    0.167
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Rattan Drum",
+   "model": "side-tables/side-table-rattan-drum.glb",
+   "min": [
+    -0.257,
+    0,
+    -0.257
+   ],
+   "max": [
+    0.257,
+    0.498,
+    0.257
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Small Pedestal Martini",
+   "model": "side-tables/side-table-small-pedestal-martini.glb",
+   "min": [
+    -0.163,
+    0,
+    -0.162
+   ],
+   "max": [
+    0.163,
+    0.615,
+    0.162
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Sofa C-Table",
+   "model": "side-tables/side-table-sofa-c-table.glb",
+   "min": [
+    -0.358,
+    0,
+    -0.205
+   ],
+   "max": [
+    0.297,
+    0.612,
+    0.206
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Square Two-Tier",
+   "model": "side-tables/side-table-square-two-tier.glb",
+   "min": [
+    -0.258,
+    0,
+    -0.249
+   ],
+   "max": [
+    0.258,
+    0.627,
+    0.249
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Telephone Stand",
+   "model": "side-tables/side-table-telephone-stand.glb",
+   "min": [
+    -0.203,
+    0,
+    -0.195
+   ],
+   "max": [
+    0.203,
+    0.801,
+    0.218
+   ]
+  },
+  {
+   "kind": "side-table",
+   "name": "Side Table · Turned Spool",
+   "model": "side-tables/side-table-turned-spool.glb",
+   "min": [
+    -0.248,
+    0,
+    -0.248
+   ],
+   "max": [
+    0.248,
+    0.493,
+    0.248
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Asymmetric Display Shelf",
+   "model": "bookcases/bookcase-asymmetric-display-shelf.glb",
+   "min": [
+    -0.785,
+    0,
+    -0.177
+   ],
+   "max": [
+    0.786,
+    1.666,
+    0.177
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Barrister Stack",
+   "model": "bookcases/bookcase-barrister-stack.glb",
+   "min": [
+    -0.533,
+    0,
+    -0.211
+   ],
+   "max": [
+    0.534,
+    1.589,
+    0.239
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Corner Wedge",
+   "model": "bookcases/bookcase-corner-wedge.glb",
+   "min": [
+    -0.55,
+    0,
+    -0.352
+   ],
+   "max": [
+    0.55,
+    1.696,
+    0.299
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Gothic Pointed Arch",
+   "model": "bookcases/bookcase-gothic-pointed-arch.glb",
+   "min": [
+    -0.57,
+    0,
+    -0.216
+   ],
+   "max": [
+    0.57,
+    2.072,
+    0.25
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Industrial Frame",
+   "model": "bookcases/bookcase-industrial-frame.glb",
+   "min": [
+    -0.58,
+    0,
+    -0.213
+   ],
+   "max": [
+    0.581,
+    1.937,
+    0.217
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Leaning Ladder",
+   "model": "bookcases/bookcase-leaning-ladder.glb",
+   "min": [
+    -0.401,
+    0,
+    -0.177
+   ],
+   "max": [
+    0.401,
+    1.945,
+    0.312
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Low Cube Organizer",
+   "model": "bookcases/bookcase-low-cube-organizer.glb",
+   "min": [
+    -0.628,
+    0,
+    -0.198
+   ],
+   "max": [
+    0.628,
+    0.849,
+    0.199
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Mid-Century Partition Shelf",
+   "model": "bookcases/bookcase-mid-century-partition-shelf.glb",
+   "min": [
+    -0.845,
+    0,
+    -0.221
+   ],
+   "max": [
+    0.852,
+    1.836,
+    0.204
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Narrow Budget Five-Shelf",
+   "model": "bookcases/bookcase-narrow-budget-five-shelf.glb",
+   "min": [
+    -0.319,
+    0,
+    -0.156
+   ],
+   "max": [
+    0.319,
+    1.79,
+    0.156
+   ]
+  },
+  {
+   "kind": "bookcase",
+   "name": "Bookcase · Oak Library Case",
+   "model": "bookcases/bookcase-oak-library-case.glb",
+   "min": [
+    -0.782,
+    0,
+    -0.239
+   ],
+   "max": [
+    0.783,
+    2.145,
+    0.253
+   ]
+  },
+  {
+   "kind": "bed",
+   "name": "Brass Spindle Full",
+   "model": "bed-frames/bed-brass-spindle-full.glb",
+   "min": [
+    -0.738,
+    0,
+    -1.025
+   ],
+   "max": [
+    0.738,
+    1.109,
+    1.026
+   ],
+   "mattress": {
+    "w": 1.372,
+    "l": 1.905,
+    "y": 0.4
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Captain’s Twin Bed",
+   "model": "bed-frames/bed-captains-twin.glb",
+   "min": [
+    -0.601,
+    0,
+    -1.045
+   ],
+   "max": [
+    0.594,
+    0.962,
+    1.034
+   ],
+   "mattress": {
+    "w": 0.965,
+    "l": 1.905,
+    "y": 0.438
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Three-Sided Twin Daybed",
+   "model": "bed-frames/bed-daybed-twin.glb",
+   "min": [
+    -0.562,
+    0,
+    -1.028
+   ],
+   "max": [
+    0.554,
+    0.94,
+    1.028
+   ],
+   "mattress": {
+    "w": 0.965,
+    "l": 1.905,
+    "y": 0.397
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Floating Platform King",
+   "model": "bed-frames/bed-floating-platform-king.glb",
+   "min": [
+    -1.143,
+    0,
+    -1.186
+   ],
+   "max": [
+    1.143,
+    0.94,
+    1.174
+   ],
+   "mattress": {
+    "w": 1.93,
+    "l": 2.032,
+    "y": 0.288
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Four-Poster Queen",
+   "model": "bed-frames/bed-four-poster-queen.glb",
+   "min": [
+    -0.866,
+    0,
+    -1.116
+   ],
+   "max": [
+    0.866,
+    2.184,
+    1.116
+   ],
+   "mattress": {
+    "w": 1.524,
+    "l": 2.032,
+    "y": 0.395
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Iron Farmhouse Full",
+   "model": "bed-frames/bed-iron-farmhouse-full.glb",
+   "min": [
+    -0.751,
+    0,
+    -1.028
+   ],
+   "max": [
+    0.751,
+    1.194,
+    1.028
+   ],
+   "mattress": {
+    "w": 1.372,
+    "l": 1.905,
+    "y": 0.46
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Rattan Fan Queen",
+   "model": "bed-frames/bed-rattan-fan-queen.glb",
+   "min": [
+    -0.846,
+    0,
+    -1.101
+   ],
+   "max": [
+    0.846,
+    1.019,
+    1.089
+   ],
+   "mattress": {
+    "w": 1.524,
+    "l": 2.032,
+    "y": 0.329
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Shaker Queen Platform",
+   "model": "bed-frames/bed-shaker-platform-queen.glb",
+   "min": [
+    -0.821,
+    0,
+    -1.109
+   ],
+   "max": [
+    0.821,
+    1.05,
+    1.093
+   ],
+   "mattress": {
+    "w": 1.524,
+    "l": 2.032,
+    "y": 0.345
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Sleigh Queen",
+   "model": "bed-frames/bed-sleigh-queen.glb",
+   "min": [
+    -0.84,
+    0,
+    -1.254
+   ],
+   "max": [
+    0.84,
+    1.202,
+    1.254
+   ],
+   "mattress": {
+    "w": 1.524,
+    "l": 2.032,
+    "y": 0.362
+   }
+  },
+  {
+   "kind": "bed",
+   "name": "Upholstered Wingback Queen",
+   "model": "bed-frames/bed-upholstered-wingback-queen.glb",
+   "min": [
+    -0.922,
+    0,
+    -1.185
+   ],
+   "max": [
+    0.922,
+    1.299,
+    1.115
+   ],
+   "mattress": {
+    "w": 1.524,
+    "l": 2.032,
+    "y": 0.345
+   }
+  },
+  {
+   "kind": "nightstand",
+   "name": "Oval Drum Cabinet",
+   "model": "nightstands/nightstand-drum-cabinet.glb",
+   "min": [
+    -0.244,
+    0,
+    -0.2
+   ],
+   "max": [
+    0.244,
+    0.597,
+    0.225
+   ]
+  },
+  {
+   "kind": "nightstand",
+   "name": "Open Cube Nightstand",
+   "model": "nightstands/nightstand-open-cube.glb",
+   "min": [
+    -0.237,
+    0,
+    -0.2
+   ],
+   "max": [
+    0.238,
+    0.521,
+    0.203
+   ]
+  },
+  {
+   "kind": "nightstand",
+   "name": "Shaker Two-Drawer Nightstand",
+   "model": "nightstands/nightstand-shaker-two-drawer.glb",
+   "min": [
+    -0.237,
+    0,
+    -0.198
+   ],
+   "max": [
+    0.238,
+    0.606,
+    0.238
+   ]
+  },
+  {
+   "kind": "nightstand",
+   "name": "Spindle-Leg Nightstand",
+   "model": "nightstands/nightstand-spindle-leg.glb",
+   "min": [
+    -0.213,
+    0,
+    -0.185
+   ],
+   "max": [
+    0.214,
+    0.592,
+    0.206
+   ]
+  },
+  {
+   "kind": "nightstand",
+   "name": "Tall Pedestal Cabinet",
+   "model": "nightstands/nightstand-tall-pedestal.glb",
+   "min": [
+    -0.193,
+    0,
+    -0.183
+   ],
+   "max": [
+    0.193,
+    0.784,
+    0.224
+   ]
+  },
+  {
+   "kind": "nightstand",
+   "name": "Narrow Telephone Table",
+   "model": "nightstands/nightstand-telephone-table.glb",
+   "min": [
+    -0.171,
+    0,
+    -0.172
+   ],
+   "max": [
+    0.171,
+    0.762,
+    0.172
+   ]
+  },
+  {
+   "kind": "nightstand",
+   "name": "Three-Tier Round Nightstand",
+   "model": "nightstands/nightstand-three-tier-round.glb",
+   "min": [
+    -0.205,
+    0,
+    -0.205
+   ],
+   "max": [
+    0.206,
+    0.636,
+    0.206
+   ]
+  },
+  {
+   "kind": "nightstand",
+   "name": "Vintage Waterfall Bedside",
+   "model": "nightstands/nightstand-vintage-waterfall.glb",
+   "min": [
+    -0.248,
+    0,
+    -0.204
+   ],
+   "max": [
+    0.248,
+    0.626,
+    0.221
+   ]
+  },
+  {
+   "kind": "nightstand",
+   "name": "Wicker-Basket Nightstand",
+   "model": "nightstands/nightstand-wicker-basket.glb",
+   "min": [
+    -0.241,
+    0,
+    -0.191
+   ],
+   "max": [
+    0.241,
+    0.616,
+    0.192
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Stacked Campaign Chest",
+   "model": "dressers/dresser-campaign-stacked.glb",
+   "min": [
+    -0.485,
+    0,
+    -0.256
+   ],
+   "max": [
+    0.486,
+    1.082,
+    0.288
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Three-Bay Cane-Front Dresser",
+   "model": "dressers/dresser-cane-front-triple.glb",
+   "min": [
+    -0.784,
+    0,
+    -0.243
+   ],
+   "max": [
+    0.784,
+    0.874,
+    0.286
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Enameled Steel Utility Chest",
+   "model": "dressers/dresser-enameled-steel-utility.glb",
+   "min": [
+    -0.386,
+    0,
+    -0.213
+   ],
+   "max": [
+    0.386,
+    1.012,
+    0.243
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Farmhouse Bureau",
+   "model": "dressers/dresser-farmhouse-bureau.glb",
+   "min": [
+    -0.713,
+    0,
+    -0.257
+   ],
+   "max": [
+    0.714,
+    1.035,
+    0.304
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Narrow Lingerie Chest",
+   "model": "dressers/dresser-lingerie-tower.glb",
+   "min": [
+    -0.242,
+    0,
+    -0.193
+   ],
+   "max": [
+    0.243,
+    1.282,
+    0.236
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Mid-Century Tapered-Leg Dresser",
+   "model": "dressers/dresser-mid-century-tapered.glb",
+   "min": [
+    -0.686,
+    0,
+    -0.223
+   ],
+   "max": [
+    0.686,
+    0.791,
+    0.266
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Shaker Six-Drawer Dresser",
+   "model": "dressers/dresser-shaker-six-drawer.glb",
+   "min": [
+    -0.635,
+    0,
+    -0.244
+   ],
+   "max": [
+    0.635,
+    0.856,
+    0.284
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Tall Five-Drawer Chest",
+   "model": "dressers/dresser-tall-five-drawer.glb",
+   "min": [
+    -0.364,
+    0,
+    -0.235
+   ],
+   "max": [
+    0.365,
+    1.185,
+    0.278
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Vintage Waterfall Dresser",
+   "model": "dressers/dresser-waterfall-vintage.glb",
+   "min": [
+    -0.582,
+    0,
+    -0.253
+   ],
+   "max": [
+    0.583,
+    0.931,
+    0.301
+   ]
+  },
+  {
+   "kind": "dresser",
+   "name": "Window-Height Blanket Dresser",
+   "model": "dressers/dresser-window-height-blanket.glb",
+   "min": [
+    -0.656,
+    0,
+    -0.231
+   ],
+   "max": [
+    0.656,
+    0.585,
+    0.274
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · Art Deco Radio Cabinet",
+   "model": "media-consoles/media-console-art-deco-radio-cabinet.glb",
+   "min": [
+    -0.63,
+    0,
+    -0.226
+   ],
+   "max": [
+    0.63,
+    1.013,
+    0.293
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · Cottage Cabinet",
+   "model": "media-consoles/media-console-cottage-cabinet.glb",
+   "min": [
+    -0.765,
+    0,
+    -0.242
+   ],
+   "max": [
+    0.765,
+    0.651,
+    0.285
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · CRT Corner Stand",
+   "model": "media-consoles/media-console-crt-corner-stand.glb",
+   "min": [
+    -0.595,
+    0,
+    -0.333
+   ],
+   "max": [
+    0.595,
+    0.597,
+    0.335
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · Industrial Locker",
+   "model": "media-consoles/media-console-industrial-locker.glb",
+   "min": [
+    -0.77,
+    0,
+    -0.226
+   ],
+   "max": [
+    0.77,
+    0.651,
+    0.29
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · Low Modern Credenza",
+   "model": "media-consoles/media-console-low-modern-credenza.glb",
+   "min": [
+    -0.965,
+    0,
+    -0.226
+   ],
+   "max": [
+    0.965,
+    0.475,
+    0.232
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · Mid-Century Tambour",
+   "model": "media-consoles/media-console-mid-century-tambour.glb",
+   "min": [
+    -0.83,
+    0,
+    -0.249
+   ],
+   "max": [
+    0.83,
+    0.587,
+    0.283
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · Open AV Rack",
+   "model": "media-consoles/media-console-open-av-rack.glb",
+   "min": [
+    -0.381,
+    0,
+    -0.236
+   ],
+   "max": [
+    0.382,
+    0.61,
+    0.236
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · Pressboard TV Unit",
+   "model": "media-consoles/media-console-pressboard-tv-unit.glb",
+   "min": [
+    -0.595,
+    0,
+    -0.24
+   ],
+   "max": [
+    0.595,
+    0.523,
+    0.24
+   ]
+  },
+  {
+   "kind": "media",
+   "name": "Media Console · Tall TV Armoire",
+   "model": "media-consoles/media-console-tall-tv-armoire.glb",
+   "min": [
+    -0.683,
+    0,
+    -0.339
+   ],
+   "max": [
+    0.683,
+    1.774,
+    0.374
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Braided Oval",
+   "model": "rugs/rug-braided-oval.glb",
+   "min": [
+    -0.815,
+    0,
+    -1.115
+   ],
+   "max": [
+    0.815,
+    0.022,
+    1.115
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Crescent Accent Mat",
+   "model": "rugs/rug-crescent-accent-mat.glb",
+   "min": [
+    -0.668,
+    0,
+    -0.337
+   ],
+   "max": [
+    0.668,
+    0.016,
+    0.339
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Cut-Arc Deco Rug",
+   "model": "rugs/rug-cut-arc-deco-rug.glb",
+   "min": [
+    -0.82,
+    0,
+    -1.185
+   ],
+   "max": [
+    0.82,
+    0.023,
+    1.185
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Everyday Woven Rectangle",
+   "model": "rugs/rug-everyday-woven-rectangle.glb",
+   "min": [
+    -1.08,
+    0,
+    -1.51
+   ],
+   "max": [
+    1.08,
+    0.028,
+    1.51
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "High-Pile Shag",
+   "model": "rugs/rug-high-pile-shag.glb",
+   "min": [
+    -0.927,
+    0,
+    -1.26
+   ],
+   "max": [
+    0.932,
+    0.043,
+    1.26
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Irregular Hide",
+   "model": "rugs/rug-irregular-hide.glb",
+   "min": [
+    -1.126,
+    0,
+    -0.829
+   ],
+   "max": [
+    1.151,
+    0.012,
+    1.152
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Patchwork Kilim",
+   "model": "rugs/rug-patchwork-kilim.glb",
+   "min": [
+    -1.002,
+    0,
+    -1.242
+   ],
+   "max": [
+    1.002,
+    0.013,
+    1.241
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Round Jute Mat",
+   "model": "rugs/rug-round-jute-mat.glb",
+   "min": [
+    -0.838,
+    0,
+    -0.85
+   ],
+   "max": [
+    0.85,
+    0.019,
+    0.832
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Scalloped Petal Rug",
+   "model": "rugs/rug-scalloped-petal-rug.glb",
+   "min": [
+    -0.895,
+    0,
+    -0.825
+   ],
+   "max": [
+    0.895,
+    0.025,
+    0.825
+   ]
+  },
+  {
+   "kind": "rug",
+   "name": "Traditional Fringed Runner",
+   "model": "rugs/rug-traditional-fringed-runner.glb",
+   "min": [
+    -0.385,
+    0,
+    -1.368
+   ],
+   "max": [
+    0.385,
+    0.013,
+    1.368
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Arc Lounge Lamp",
+   "model": "floor-lamps/floor-lamp-arc-lounge-lamp.glb",
+   "min": [
+    -0.224,
+    0,
+    -0.224
+   ],
+   "max": [
+    1.15,
+    1.967,
+    0.252
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Gothic Lantern Standard",
+   "model": "floor-lamps/floor-lamp-gothic-lantern-standard.glb",
+   "min": [
+    -0.222,
+    0,
+    -0.222
+   ],
+   "max": [
+    0.449,
+    1.888,
+    0.222
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Multi-Head Gooseneck",
+   "model": "floor-lamps/floor-lamp-multi-head-gooseneck.glb",
+   "min": [
+    -0.322,
+    0,
+    -0.178
+   ],
+   "max": [
+    0.362,
+    1.957,
+    0.178
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Orb Tree",
+   "model": "floor-lamps/floor-lamp-orb-tree.glb",
+   "min": [
+    -0.361,
+    0,
+    -0.157
+   ],
+   "max": [
+    0.346,
+    1.843,
+    0.182
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Paper Column",
+   "model": "floor-lamps/floor-lamp-paper-column.glb",
+   "min": [
+    -0.171,
+    0,
+    -0.171
+   ],
+   "max": [
+    0.171,
+    1.641,
+    0.171
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Pharmacy Reader",
+   "model": "floor-lamps/floor-lamp-pharmacy-reader.glb",
+   "min": [
+    -0.152,
+    0,
+    -0.152
+   ],
+   "max": [
+    0.397,
+    1.324,
+    0.17
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Shelf Tower",
+   "model": "floor-lamps/floor-lamp-shelf-tower.glb",
+   "min": [
+    -0.184,
+    0,
+    -0.182
+   ],
+   "max": [
+    0.184,
+    1.778,
+    0.182
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Studio Spot",
+   "model": "floor-lamps/floor-lamp-studio-spot.glb",
+   "min": [
+    -0.374,
+    0,
+    -0.231
+   ],
+   "max": [
+    0.374,
+    1.717,
+    0.426
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Torchiere",
+   "model": "floor-lamps/floor-lamp-torchiere.glb",
+   "min": [
+    -0.219,
+    0,
+    -0.219
+   ],
+   "max": [
+    0.219,
+    1.859,
+    0.219
+   ]
+  },
+  {
+   "kind": "floor-lamp",
+   "name": "Wood Tripod",
+   "model": "floor-lamps/floor-lamp-wood-tripod.glb",
+   "min": [
+    -0.329,
+    0,
+    -0.225
+   ],
+   "max": [
+    0.372,
+    1.744,
+    0.377
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Anglepoise Task Lamp",
+   "model": "table-lamps/table-lamp-anglepoise-task-lamp.glb",
+   "min": [
+    -0.097,
+    0,
+    -0.097
+   ],
+   "max": [
+    0.267,
+    0.4,
+    0.097
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Banker’s Desk",
+   "model": "table-lamps/table-lamp-bankers-desk.glb",
+   "min": [
+    -0.161,
+    0,
+    -0.093
+   ],
+   "max": [
+    0.161,
+    0.345,
+    0.093
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Ceramic Sculptural Loop",
+   "model": "table-lamps/table-lamp-ceramic-loop.glb",
+   "min": [
+    -0.141,
+    0,
+    -0.173
+   ],
+   "max": [
+    0.141,
+    0.439,
+    0.113
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Ceramic Urn",
+   "model": "table-lamps/table-lamp-ceramic-urn.glb",
+   "min": [
+    -0.168,
+    0,
+    -0.168
+   ],
+   "max": [
+    0.168,
+    0.584,
+    0.168
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Gothic Stained-Glass Accent",
+   "model": "table-lamps/table-lamp-gothic-stained-glass.glb",
+   "min": [
+    -0.17,
+    0,
+    -0.17
+   ],
+   "max": [
+    0.17,
+    0.474,
+    0.17
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Mushroom Dome",
+   "model": "table-lamps/table-lamp-mushroom-dome.glb",
+   "min": [
+    -0.2,
+    0,
+    -0.2
+   ],
+   "max": [
+    0.2,
+    0.344,
+    0.2
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Pleated Bedside",
+   "model": "table-lamps/table-lamp-pleated-bedside.glb",
+   "min": [
+    -0.15,
+    0,
+    -0.151
+   ],
+   "max": [
+    0.151,
+    0.421,
+    0.151
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Portable Cordless Puck",
+   "model": "table-lamps/table-lamp-portable-cordless-puck.glb",
+   "min": [
+    -0.115,
+    0,
+    -0.115
+   ],
+   "max": [
+    0.115,
+    0.263,
+    0.115
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Ribbed Paper Globe",
+   "model": "table-lamps/table-lamp-ribbed-paper-globe.glb",
+   "min": [
+    -0.144,
+    0,
+    -0.144
+   ],
+   "max": [
+    0.144,
+    0.375,
+    0.144
+   ]
+  },
+  {
+   "kind": "table-lamp",
+   "name": "Stacked Stone",
+   "model": "table-lamps/table-lamp-stacked-stone.glb",
+   "min": [
+    -0.113,
+    0,
+    -0.113
+   ],
+   "max": [
+    0.113,
+    0.454,
+    0.113
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Arched Artwork Frame",
+   "model": "framed-wall-pieces/wall-arched-artwork.glb",
+   "min": [
+    -0.201,
+    -0.312,
+    0
+   ],
+   "max": [
+    0.201,
+    0.313,
+    0.026
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Deep Shadow Box",
+   "model": "framed-wall-pieces/wall-deep-shadow-box.glb",
+   "min": [
+    -0.255,
+    -0.225,
+    0
+   ],
+   "max": [
+    0.255,
+    0.225,
+    0.088
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Floating Square Canvas",
+   "model": "framed-wall-pieces/wall-floating-square-canvas.glb",
+   "min": [
+    -0.285,
+    -0.285,
+    0
+   ],
+   "max": [
+    0.285,
+    0.285,
+    0.042
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Oval Portrait Frame",
+   "model": "framed-wall-pieces/wall-oval-portrait.glb",
+   "min": [
+    -0.222,
+    -0.296,
+    0
+   ],
+   "max": [
+    0.222,
+    0.296,
+    0.04
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Small Gallery Triptych",
+   "model": "framed-wall-pieces/wall-small-gallery-triptych.glb",
+   "min": [
+    -0.454,
+    -0.215,
+    0
+   ],
+   "max": [
+    0.408,
+    0.215,
+    0.027
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Suspended Print Rails",
+   "model": "framed-wall-pieces/wall-suspended-print-rails.glb",
+   "min": [
+    -0.24,
+    -0.3,
+    0
+   ],
+   "max": [
+    0.24,
+    0.373,
+    0.025
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Tall Narrow Botanical Frame",
+   "model": "framed-wall-pieces/wall-tall-narrow-botanical.glb",
+   "min": [
+    -0.164,
+    -0.372,
+    0
+   ],
+   "max": [
+    0.164,
+    0.373,
+    0.023
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Textile Frame",
+   "model": "framed-wall-pieces/wall-textile.glb",
+   "min": [
+    -0.305,
+    -0.302,
+    0
+   ],
+   "max": [
+    0.305,
+    0.3,
+    0.022
+   ]
+  },
+  {
+   "kind": "art",
+   "name": "Wide Landscape Frame",
+   "model": "framed-wall-pieces/wall-wide-landscape.glb",
+   "min": [
+    -0.43,
+    -0.27,
+    0
+   ],
+   "max": [
+    0.43,
+    0.27,
+    0.036
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Cylindrical Bolster",
+   "model": "cushions/cushion-cylindrical-bolster.glb",
+   "min": [
+    -0.257,
+    0,
+    -0.098
+   ],
+   "max": [
+    0.257,
+    0.185,
+    0.096
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Flat Seat Pad",
+   "model": "cushions/cushion-flat-seat-pad.glb",
+   "min": [
+    -0.204,
+    0,
+    -0.267
+   ],
+   "max": [
+    0.204,
+    0.053,
+    0.207
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Knotted Tube",
+   "model": "cushions/cushion-knotted-tube.glb",
+   "min": [
+    -0.163,
+    0,
+    -0.173
+   ],
+   "max": [
+    0.189,
+    0.171,
+    0.166
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Lumbar Rectangle",
+   "model": "cushions/cushion-lumbar-rectangle.glb",
+   "min": [
+    -0.291,
+    0,
+    -0.146
+   ],
+   "max": [
+    0.295,
+    0.13,
+    0.148
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Quilted Backrest",
+   "model": "cushions/cushion-quilted-backrest.glb",
+   "min": [
+    -0.204,
+    0,
+    -0.094
+   ],
+   "max": [
+    0.204,
+    0.461,
+    0.139
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Square Linen",
+   "model": "cushions/cushion-square-linen.glb",
+   "min": [
+    -0.232,
+    0,
+    -0.231
+   ],
+   "max": [
+    0.236,
+    0.156,
+    0.233
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Star Novelty",
+   "model": "cushions/cushion-star-novelty.glb",
+   "min": [
+    -0.207,
+    0,
+    -0.221
+   ],
+   "max": [
+    0.243,
+    0.131,
+    0.218
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Tufted Round",
+   "model": "cushions/cushion-tufted-round.glb",
+   "min": [
+    -0.211,
+    0,
+    -0.209
+   ],
+   "max": [
+    0.211,
+    0.123,
+    0.209
+   ]
+  },
+  {
+   "kind": "cushion",
+   "name": "Velvet Shell",
+   "model": "cushions/cushion-velvet-shell.glb",
+   "min": [
+    -0.22,
+    0,
+    -0.226
+   ],
+   "max": [
+    0.22,
+    0.156,
+    0.186
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Oversized Art Book and Magazine",
+   "model": "book-arrangements/book-art-book-and-magazine.glb",
+   "min": [
+    -0.151,
+    0,
+    -0.155
+   ],
+   "max": [
+    0.161,
+    0.052,
+    0.158
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Bookended Shelf Grouping",
+   "model": "book-arrangements/book-bookended-shelf-grouping.glb",
+   "min": [
+    -0.192,
+    0,
+    -0.103
+   ],
+   "max": [
+    0.192,
+    0.084,
+    0.104
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Boxed Series",
+   "model": "book-arrangements/book-boxed-series.glb",
+   "min": [
+    -0.079,
+    0,
+    -0.087
+   ],
+   "max": [
+    0.079,
+    0.257,
+    0.105
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Journal with Bookmark",
+   "model": "book-arrangements/book-journal-with-bookmark.glb",
+   "min": [
+    -0.076,
+    0,
+    -0.11
+   ],
+   "max": [
+    0.075,
+    0.041,
+    0.157
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Open Novel",
+   "model": "book-arrangements/book-open-novel.glb",
+   "min": [
+    -0.137,
+    0,
+    -0.102
+   ],
+   "max": [
+    0.137,
+    0.04,
+    0.102
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Tall Shelf Row",
+   "model": "book-arrangements/book-tall-shelf-row.glb",
+   "min": [
+    -0.133,
+    0,
+    -0.085
+   ],
+   "max": [
+    0.167,
+    0.288,
+    0.079
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Tidy Hardback Stack",
+   "model": "book-arrangements/book-tidy-hardback-stack.glb",
+   "min": [
+    -0.11,
+    0,
+    -0.137
+   ],
+   "max": [
+    0.109,
+    0.106,
+    0.138
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Tied Periodical Bundle",
+   "model": "book-arrangements/book-tied-periodical-bundle.glb",
+   "min": [
+    -0.077,
+    0,
+    -0.11
+   ],
+   "max": [
+    0.08,
+    0.064,
+    0.111
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Upright Display Book",
+   "model": "book-arrangements/book-upright-display-book.glb",
+   "min": [
+    -0.16,
+    0,
+    -0.139
+   ],
+   "max": [
+    0.161,
+    0.243,
+    0.084
+   ]
+  },
+  {
+   "kind": "books",
+   "name": "Worn Paperback Pile",
+   "model": "book-arrangements/book-worn-paperback-pile.glb",
+   "min": [
+    -0.082,
+    0,
+    -0.123
+   ],
+   "max": [
+    0.113,
+    0.128,
+    0.114
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Divided Ceramic Organizer",
+   "model": "trays-and-catchalls/tray-divided-ceramic.glb",
+   "min": [
+    -0.191,
+    0,
+    -0.126
+   ],
+   "max": [
+    0.191,
+    0.057,
+    0.127
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Leather Snap Tray",
+   "model": "trays-and-catchalls/tray-leather-snap.glb",
+   "min": [
+    -0.153,
+    0,
+    -0.153
+   ],
+   "max": [
+    0.153,
+    0.044,
+    0.153
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Long Entryway Key Tray",
+   "model": "trays-and-catchalls/tray-long-entryway-key.glb",
+   "min": [
+    -0.246,
+    0,
+    -0.067
+   ],
+   "max": [
+    0.247,
+    0.047,
+    0.067
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Mirrored Deco Tray",
+   "model": "trays-and-catchalls/tray-mirrored-deco.glb",
+   "min": [
+    -0.223,
+    0,
+    -0.13
+   ],
+   "max": [
+    0.224,
+    0.063,
+    0.13
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Ottoman Bridge Tray",
+   "model": "trays-and-catchalls/tray-ottoman-bridge.glb",
+   "min": [
+    -0.314,
+    0,
+    -0.187
+   ],
+   "max": [
+    0.314,
+    0.087,
+    0.187
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Round Brass Serving Tray",
+   "model": "trays-and-catchalls/tray-round-brass.glb",
+   "min": [
+    -0.191,
+    0,
+    -0.191
+   ],
+   "max": [
+    0.192,
+    0.024,
+    0.192
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Scalloped Enamel Dish",
+   "model": "trays-and-catchalls/tray-scalloped-enamel.glb",
+   "min": [
+    -0.144,
+    0,
+    -0.137
+   ],
+   "max": [
+    0.144,
+    0.028,
+    0.137
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Terrazzo Kidney Dish",
+   "model": "trays-and-catchalls/tray-terrazzo-kidney.glb",
+   "min": [
+    -0.176,
+    0,
+    -0.1
+   ],
+   "max": [
+    0.176,
+    0.05,
+    0.132
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Walnut Valet Tray",
+   "model": "trays-and-catchalls/tray-walnut-valet.glb",
+   "min": [
+    -0.187,
+    0,
+    -0.124
+   ],
+   "max": [
+    0.188,
+    0.033,
+    0.125
+   ]
+  },
+  {
+   "kind": "tray",
+   "name": "Woven Handled Tray",
+   "model": "trays-and-catchalls/tray-woven-handled.glb",
+   "min": [
+    -0.242,
+    0,
+    -0.172
+   ],
+   "max": [
+    0.242,
+    0.119,
+    0.172
+   ]
+  },
+  {
+   "kind": "throw",
+   "name": "Basket-Stuffed Crochet",
+   "model": "throws/throw-basket-stuffed-crochet.glb",
+   "min": [
+    -0.187,
+    0,
+    -0.181
+   ],
+   "max": [
+    0.215,
+    0.151,
+    0.267
+   ]
+  },
+  {
+   "kind": "throw",
+   "name": "Chunky Knit Roll",
+   "model": "throws/throw-chunky-knit-roll.glb",
+   "min": [
+    -0.255,
+    0,
+    -0.105
+   ],
+   "max": [
+    0.255,
+    0.268,
+    0.126
+   ]
+  },
+  {
+   "kind": "throw",
+   "name": "Faux-Fur Bundle",
+   "model": "throws/throw-faux-fur-bundle.glb",
+   "min": [
+    -0.272,
+    0,
+    -0.245
+   ],
+   "max": [
+    0.313,
+    0.184,
+    0.281
+   ]
+  },
+  {
+   "kind": "throw",
+   "name": "Neatly Folded Woven Throw",
+   "model": "throws/throw-neatly-folded-woven-throw.glb",
+   "min": [
+    -0.303,
+    0,
+    -0.227
+   ],
+   "max": [
+    0.303,
+    0.078,
+    0.234
+   ]
+  },
+  {
+   "kind": "throw",
+   "name": "Pleated Wool Rectangle",
+   "model": "throws/throw-pleated-wool-rectangle.glb",
+   "min": [
+    -0.259,
+    0,
+    -0.18
+   ],
+   "max": [
+    0.259,
+    0.089,
+    0.18
+   ]
+  },
+  {
+   "kind": "throw",
+   "name": "Tasselled Lap Blanket",
+   "model": "throws/throw-tasselled-lap-blanket.glb",
+   "min": [
+    -0.293,
+    0,
+    -0.233
+   ],
+   "max": [
+    0.293,
+    0.094,
+    0.321
+   ]
+  },
+  {
+   "kind": "ceiling-light",
+   "name": "Deco Stepped Ceiling Light",
+   "model": "wall-ceiling-lights/architectural-light-deco-stepped-ceiling-light.glb",
+   "min": [
+    -0.174,
+    -0.187,
+    -0.174
+   ],
+   "max": [
+    0.174,
+    0,
+    0.174
+   ]
+  },
+  {
+   "kind": "ceiling-light",
+   "name": "Factory Enamel Pendant",
+   "model": "wall-ceiling-lights/architectural-light-factory-enamel-pendant.glb",
+   "min": [
+    -0.259,
+    -0.629,
+    -0.259
+   ],
+   "max": [
+    0.259,
+    0,
+    0.259
+   ]
+  },
+  {
+   "kind": "ceiling-light",
+   "name": "Rustic Ring Chandelier",
+   "model": "wall-ceiling-lights/architectural-light-rustic-ring-chandelier.glb",
+   "min": [
+    -0.42,
+    -0.694,
+    -0.401
+   ],
+   "max": [
+    0.421,
+    0,
+    0.401
+   ]
+  },
+  {
+   "kind": "ceiling-light",
+   "name": "Schoolhouse Pendant",
+   "model": "wall-ceiling-lights/architectural-light-schoolhouse-pendant.glb",
+   "min": [
+    -0.163,
+    -0.603,
+    -0.163
+   ],
+   "max": [
+    0.163,
+    0,
+    0.163
+   ]
+  },
+  {
+   "kind": "ceiling-light",
+   "name": "Sculptural Globe Cluster",
+   "model": "wall-ceiling-lights/architectural-light-sculptural-globe-cluster.glb",
+   "min": [
+    -0.305,
+    -0.806,
+    -0.117
+   ],
+   "max": [
+    0.306,
+    0,
+    0.158
+   ]
+  },
+  {
+   "kind": "ceiling-light",
+   "name": "Woven Dome Pendant",
+   "model": "wall-ceiling-lights/architectural-light-woven-dome-pendant.glb",
+   "min": [
+    -0.313,
+    -0.491,
+    -0.313
+   ],
+   "max": [
+    0.313,
+    0,
+    0.313
+   ]
+  },
+  {
+   "kind": "christmas-tree",
+   "name": "Decorated Christmas fir",
+   "model": "christmas-starter/christmas-tree-decorated-fir.glb",
+   "min": [
+    -0.758,
+    0.014,
+    -0.773
+   ],
+   "max": [
+    0.777,
+    2.244,
+    0.784
+   ]
+  }
+ ]
+}

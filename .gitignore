@@ -1,3 +1,11 @@
 node_modules/
 dist/
 .vite/
+/src-tauri/gen/
+/src-tauri/target/
+
+# Local tool scratch
+.playwright-cli/
+.codex-attachments/
+output/
+desktop.ini

@@ -1,31 +1,70 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three'
+import { isPoolExcavation, poolMapCenter } from './city-pool-layout'
 import data from './terrain.json'
 
-const bytes = Uint8Array.from(atob(data.heights), (value) => value.charCodeAt(0))
+const decoded = atob(data.heights)
+const bytes = new Uint8Array(decoded.length)
+for (let index = 0; index < bytes.length; index++) bytes[index] = decoded.charCodeAt(index)
 const centimeters = new DataView(bytes.buffer)
 const { west, east, north, south, rows, columns } = data
 const stepX = (east - west) / (columns - 1)
 const stepZ = (south - north) / (rows - 1)
-const tileCells = 24
-const valueAt = (column: number, row: number) => centimeters.getInt16((row * columns + column) * 2, true) / 100
+const tileCells = 48
+const naturalValueAt = (column: number, row: number) => centimeters.getInt16((row * columns + column) * 2, true) / 100
+const excavation = new Set<number>()
+const [poolX, poolZ] = poolMapCenter
+for (let row = Math.floor((poolZ - 33 - north) / stepZ); row <= Math.ceil((poolZ + 33 - north) / stepZ); row++) {
+  for (let column = Math.floor((poolX - 33 - west) / stepX); column <= Math.ceil((poolX + 33 - west) / stepX); column++) {
+    if (isPoolExcavation(west + column * stepX, north + row * stepZ)) excavation.add(row * columns + column)
+  }
+}
+const valueAt = (column: number, row: number) => {
+  const height = naturalValueAt(column, row)
+  return excavation.has(row * columns + column) ? Math.min(height, -4.25) : height
+}
 
 export const terrainExtents = { lowest: data.lowest, highest: data.highest }
 export const creekLevels = data.creekLevels
 
-export function terrainHeight(x: number, z: number) {
+export function terrainHeight(x: number, z: number, natural = false) {
   const u = Math.max(0, Math.min(columns - 1, (x - west) / stepX))
   const v = Math.max(0, Math.min(rows - 1, (z - north) / stepZ))
   const column = Math.min(columns - 2, Math.floor(u))
   const row = Math.min(rows - 2, Math.floor(v))
   const du = u - column
   const dv = v - row
-  const nw = valueAt(column, row)
-  const ne = valueAt(column + 1, row)
-  const sw = valueAt(column, row + 1)
-  const se = valueAt(column + 1, row + 1)
+  const sample = natural ? naturalValueAt : valueAt
+  const nw = sample(column, row)
+  const ne = sample(column + 1, row)
+  const sw = sample(column, row + 1)
+  const se = sample(column + 1, row + 1)
   // Use the same diagonal as the Rapier heightfield and the visible ground.
   if (du + dv <= 1) return nw + du * (ne - nw) + dv * (sw - nw)
   return se + (1 - du) * (sw - se) + (1 - dv) * (ne - se)
+}
+
+type TerrainVertex = [x: number, y: number, z: number]
+
+export function forEachTerrainTriangle(
+  minX: number, minZ: number, maxX: number, maxZ: number,
+  visit: (triangle: [TerrainVertex, TerrainVertex, TerrainVertex]) => void, natural = false,
+) {
+  const firstColumn = Math.max(0, Math.floor((minX - west) / stepX))
+  const lastColumn = Math.min(columns - 1, Math.ceil((maxX - west) / stepX))
+  const firstRow = Math.max(0, Math.floor((minZ - north) / stepZ))
+  const lastRow = Math.min(rows - 1, Math.ceil((maxZ - north) / stepZ))
+  const sample = natural ? naturalValueAt : valueAt
+  const vertex = (i: number, j: number): TerrainVertex => [west + i * stepX, sample(i, j), north + j * stepZ]
+  for (let row = firstRow; row < lastRow; row++) {
+    for (let column = firstColumn; column < lastColumn; column++) {
+      const nw = vertex(column, row)
+      const ne = vertex(column + 1, row)
+      const sw = vertex(column, row + 1)
+      const se = vertex(column + 1, row + 1)
+      visit([nw, sw, ne])
+      visit([ne, sw, se])
+    }
+  }
 }
 
 export function terrainCollider() {

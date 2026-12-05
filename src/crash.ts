@@ -1,13 +1,39 @@
 import type { KinematicCharacterController } from '@dimforge/rapier3d-compat'
 import type { Vector3 } from 'three'
 
-export function findWallImpact(controller: KinematicCharacterController, movement: Vector3, minimumApproach = 0.0001) {
+const crashImpactSpeed = 12 // m/s into the wall
+const crashApproachFraction = 0.55
+
+export function findWallImpact(controller: KinematicCharacterController, movement: Vector3,
+  minimumApproach = 0.0001, ignoredColliders?: ReadonlySet<number>) {
   for (let index = 0; index < controller.numComputedCollisions(); index++) {
     const collision = controller.computedCollision(index)
     if (!collision) continue
+    if (collision.collider && ignoredColliders?.has(collision.collider.handle)) continue
     const normal = collision.normal1
-    const approach = -(movement.x * normal.x + movement.z * normal.z)
-    if (Math.abs(normal.y) < 0.45 && approach >= minimumApproach) return collision
+    if (Math.abs(normal.y) >= 0.45) continue
+    const approach = -(movement.x * normal.x + movement.z * normal.z) / Math.hypot(normal.x, normal.z)
+    if (approach >= minimumApproach) return collision
+  }
+}
+
+export function findCrashImpact(controller: KinematicCharacterController, movement: Vector3, dt: number,
+  ignoredColliders: ReadonlySet<number>) {
+  const minimumApproach = Math.max(crashImpactSpeed * dt, movement.length() * crashApproachFraction)
+  return findWallImpact(controller, movement, minimumApproach, ignoredColliders)
+}
+
+export function findCurbHit(controller: KinematicCharacterController, movement: Vector3,
+  curbHandles: ReadonlySet<number>) {
+  for (let index = 0; index < controller.numComputedCollisions(); index++) {
+    const collision = controller.computedCollision(index)
+    if (!collision?.collider || !curbHandles.has(collision.collider.handle)) continue
+    const normal = collision.normal1
+    if (normal.y >= 0.94) continue
+    const horizontal = Math.hypot(normal.x, normal.z)
+    if (horizontal < 1e-4) continue
+    const approach = -(movement.x * normal.x + movement.z * normal.z) / horizontal
+    if (approach > 0.001) return collision
   }
 }
 

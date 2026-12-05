@@ -1,5 +1,14 @@
 export const metersPerSecondToMph = 2.236936
+// The Boulevard M50 has a 1.655 m wheelbase. The GLB axles are 3 authored units apart.
+export const motorcycleModelScale = 1.655 / 3
+
 export const parkSpeed = 4 / metersPerSecondToMph
+
+export function speedometerAngle(speed: number) {
+  const fraction = Math.min(1, Math.abs(speed) * metersPerSecondToMph / 120)
+  return -fraction * 4 * Math.PI / 3
+}
+
 const roadSpeedLimit = 100 / metersPerSecondToMph
 const boostSpeedLimit = 120 / metersPerSecondToMph
 const reverseSpeed = 8 / metersPerSecondToMph

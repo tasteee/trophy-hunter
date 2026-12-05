@@ -1,15 +1,30 @@
 import data from './downtown.json'
+import { baseballParkingOutline } from './baseball-parking'
+import { centralHouseCenter, centralHouseName, centralHouseRings, isCentralHouse } from './central-avenue-house'
+import { poolMapCenter, poolRings } from './city-pool-layout'
+import { courthouseParkingSections, isCourthouseServiceRoad } from './courthouse-square'
 import { distanceSquared } from './downtown'
 import type { GamePalette } from './game-palette'
+import type { EnemyMapMarker } from './enemy-system'
+import type { Waypoint, WaypointRoute } from './waypoint-route'
 
 export type ViewPosition = { x: number; z: number; bearing: number }
+
+export function formatDistance(meters: number) {
+  if (meters >= 1000) return `${(meters / 1000).toFixed(1)} km`
+  return `${Math.max(1, Math.round(meters))} m`
+}
 
 export const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 export const headingTicks = Array.from({ length: 24 }, (_, index) => index * 15)
 const namedRoads = data.roads.filter(({ name, route }) => name || route)
+const mapBuildings = data.buildings.map((building) => isCentralHouse(building.center) ?
+  { center: centralHouseCenter, rings: centralHouseRings, landmark: centralHouseName } : building)
+const mapAreas = data.areas.map((area) => area.surface === 'pool' ?
+  { ...area, center: poolMapCenter, rings: poolRings } : area)
 const landmarks = [
-  ...data.buildings.filter((building) => building.landmark),
-  ...data.areas.map((area) => ({ center: area.center, landmark: area.name })),
+  ...mapBuildings.filter((building) => building.landmark),
+  ...mapAreas.map((area) => ({ center: area.center, landmark: area.name })),
 ]
 const parkRoads = data.roads.filter((road) => road.park)
 
@@ -38,19 +53,66 @@ export function streetLabel(x: number, z: number) {
   return 'Comanche'
 }
 
-const mapScale = 0.83
 export const mapWidth = 248
 export const mapHeight = 174
 
-export function drawMinimap(context: CanvasRenderingContext2D, { x, z, bearing }: ViewPosition, palette: GamePalette) {
-  const width = mapWidth
-  const height = mapHeight
+export type MapView = { x: number; z: number; width: number; height: number; mapScale: number }
+
+export function drawMinimap(
+  context: CanvasRenderingContext2D,
+  position: ViewPosition,
+  palette: GamePalette,
+  waypoint?: Waypoint,
+  waypointRoute?: WaypointRoute,
+  enemies?: readonly EnemyMapMarker[],
+) {
+  drawStreetMap(context, { ...position, width: mapWidth, height: mapHeight, mapScale: 0.83 }, position, palette, false, waypoint, waypointRoute, enemies)
+}
+
+export function drawStreetMap(
+  context: CanvasRenderingContext2D, { x, z, width, height, mapScale }: MapView,
+  position: ViewPosition, palette: GamePalette, overview = false,
+  waypoint?: Waypoint, waypointRoute?: WaypointRoute,
+  enemies?: readonly EnemyMapMarker[],
+) {
   const localX = (east: number) => (east - x) * mapScale + width / 2
   const localY = (south: number) => (south - z) * mapScale + height / 2
   context.fillStyle = palette.mapBackground
   context.fillRect(0, 0, width, height)
 
-  for (const area of data.areas) {
+  if (overview) {
+    const step = mapScale < 0.4 ? 500 : 100
+    const spacing = step * mapScale
+    context.beginPath()
+    for (let left = localX(0) % spacing; left < width; left += spacing) {
+      context.moveTo(left, 0)
+      context.lineTo(left, height)
+    }
+    for (let top = localY(0) % spacing; top < height; top += spacing) {
+      context.moveTo(0, top)
+      context.lineTo(width, top)
+    }
+    context.save()
+    context.globalAlpha = 0.24
+    context.strokeStyle = palette.mapLocalRoad
+    context.lineWidth = 1
+    context.stroke()
+    context.restore()
+  }
+
+  context.beginPath()
+  for (const section of [...courthouseParkingSections, baseballParkingOutline]) {
+    context.moveTo(localX(section[0][0]), localY(section[0][1]))
+    for (const [east, south] of section.slice(1)) context.lineTo(localX(east), localY(south))
+    context.closePath()
+  }
+  context.save()
+  context.globalAlpha = 0.5
+  context.fillStyle = palette.mapLocalRoad
+  context.fill()
+  context.restore()
+
+  for (const area of mapAreas) {
     context.beginPath()
     for (const ring of area.rings) {
       context.moveTo(localX(ring[0][0]), localY(ring[0][1]))
@@ -61,7 +123,7 @@ export function drawMinimap(context: CanvasRenderingContext2D, { x, z, bearing }
     context.fill('evenodd')
   }
 
-  for (const building of data.buildings) {
+  for (const building of mapBuildings) {
     if (Math.abs(localX(building.center[0]) - width / 2) > width / 2 + 65 ||
       Math.abs(localY(building.center[1]) - height / 2) > height / 2 + 65) continue
     context.beginPath()
@@ -76,7 +138,7 @@ export function drawMinimap(context: CanvasRenderingContext2D, { x, z, bearing }
 
   context.lineCap = 'round'
   context.strokeStyle = '#5499b1'
-  context.lineWidth = 4
+  context.lineWidth = overview ? Math.max(1.5, 4 * mapScale) : 4
   context.beginPath()
   for (const { a, b } of data.creeks) {
     context.moveTo(localX(a[0]), localY(a[1]))
@@ -85,6 +147,7 @@ export function drawMinimap(context: CanvasRenderingContext2D, { x, z, bearing }
   context.stroke()
 
   for (const road of data.roads) {
+    if (isCourthouseServiceRoad(road.roadId)) continue
     const ax = localX(road.a[0])
     const ay = localY(road.a[1])
     const bx = localX(road.b[0])
@@ -95,14 +158,100 @@ export function drawMinimap(context: CanvasRenderingContext2D, { x, z, bearing }
     context.moveTo(ax, ay)
     context.lineTo(bx, by)
     context.strokeStyle = road.corridor ? palette.amber : road.name ? palette.mapStreet : palette.mapLocalRoad
-    context.lineWidth = Math.max(1.2, road.width * mapScale * 0.6)
+    context.lineWidth = Math.max(overview && !road.corridor ? 0.75 : 1.2, road.width * mapScale * 0.6)
     context.stroke()
+  }
+
+  context.save()
+  context.beginPath()
+  const [[firstX, firstZ], ...edges] = data.boundary
+  context.moveTo(localX(firstX), localY(firstZ))
+  for (const [edgeX, edgeZ] of edges) context.lineTo(localX(edgeX), localY(edgeZ))
+  context.strokeStyle = palette.mapLabel
+  context.globalAlpha = 0.65
+  context.lineWidth = 1.5
+  context.setLineDash([4, 4])
+  context.stroke()
+  context.restore()
+
+  if (waypointRoute && waypointRoute.points.length >= 2) {
+    context.save()
+    context.lineCap = 'round'
+    context.lineJoin = 'round'
+    context.beginPath()
+    context.moveTo(localX(waypointRoute.points[0].x), localY(waypointRoute.points[0].z))
+    for (let i = 1; i < waypointRoute.points.length; i++) {
+      context.lineTo(localX(waypointRoute.points[i].x), localY(waypointRoute.points[i].z))
+    }
+    context.strokeStyle = palette.waypoint
+    context.globalAlpha = 0.28
+    context.lineWidth = overview ? Math.max(5.5, 7 * mapScale) : 7
+    context.stroke()
+
+    context.globalAlpha = 0.95
+    context.lineWidth = overview ? Math.max(2.2, 3 * mapScale) : 2.6
+    context.stroke()
+
+    if (waypoint && Math.hypot(waypoint.x - waypointRoute.end.x, waypoint.z - waypointRoute.end.z) > 4) {
+      context.beginPath()
+      context.moveTo(localX(waypointRoute.end.x), localY(waypointRoute.end.z))
+      context.lineTo(localX(waypoint.x), localY(waypoint.z))
+      context.setLineDash([4, 4])
+      context.globalAlpha = 0.72
+      context.lineWidth = 1.5
+      context.stroke()
+    }
+    context.restore()
+  }
+
+  if (waypoint && !overview) {
+    const wx = localX(waypoint.x)
+    const wy = localY(waypoint.z)
+    const margin = 9
+    const inside = wx >= margin && wx <= width - margin && wy >= margin && wy <= height - margin
+    context.save()
+    if (inside) {
+      context.translate(wx, wy)
+      context.beginPath()
+      context.arc(0, 0, 7, 0, Math.PI * 2)
+      context.fillStyle = palette.waypoint
+      context.globalAlpha = 0.25
+      context.fill()
+      context.globalAlpha = 1
+      context.rotate(Math.PI / 4)
+      context.fillStyle = palette.waypoint
+      context.strokeStyle = palette.mapBackground
+      context.lineWidth = 2
+      context.strokeRect(-4, -4, 8, 8)
+      context.fillRect(-4, -4, 8, 8)
+    } else {
+      const dx = wx - width / 2
+      const dy = wy - height / 2
+      const scaleX = dx !== 0 ? (width / 2 - margin) / Math.abs(dx) : Infinity
+      const scaleY = dy !== 0 ? (height / 2 - margin) / Math.abs(dy) : Infinity
+      const clampScale = Math.min(scaleX, scaleY)
+      const edgeX = width / 2 + dx * clampScale
+      const edgeY = height / 2 + dy * clampScale
+      context.translate(edgeX, edgeY)
+      context.rotate(Math.atan2(dy, dx) + Math.PI / 2)
+      context.beginPath()
+      context.moveTo(0, -5.5)
+      context.lineTo(4.5, 4)
+      context.lineTo(-4.5, 4)
+      context.closePath()
+      context.strokeStyle = palette.mapBackground
+      context.lineWidth = 2
+      context.stroke()
+      context.fillStyle = palette.waypoint
+      context.fill()
+    }
+    context.restore()
   }
 
   context.font = `600 11px ${palette.font}`
   context.textBaseline = 'middle'
   context.lineJoin = 'round'
-  for (const { center, landmark } of landmarks) {
+  for (const { center, landmark } of overview && mapScale < 0.51 ? [] : landmarks) {
     const left = localX(center[0])
     const top = localY(center[1]) - 9
     const textWidth = context.measureText(landmark).width
@@ -115,9 +264,33 @@ export function drawMinimap(context: CanvasRenderingContext2D, { x, z, bearing }
     context.fillText(landmark, textX, top)
   }
 
+  if (enemies && enemies.length > 0) {
+    context.save()
+    for (const enemy of enemies) {
+      const ex = localX(enemy.x)
+      const ey = localY(enemy.z)
+      if (ex < -8 || ex > width + 8 || ey < -8 || ey > height + 8) continue
+      const radius = overview ? (enemy.engaged ? 4.2 : 3.3) : (enemy.engaged ? 4.6 : 3.6)
+      if (enemy.engaged) {
+        context.beginPath()
+        context.arc(ex, ey, radius + 3.2, 0, Math.PI * 2)
+        context.fillStyle = 'rgba(255, 59, 48, 0.32)'
+        context.fill()
+      }
+      context.beginPath()
+      context.arc(ex, ey, radius, 0, Math.PI * 2)
+      context.fillStyle = enemy.engaged ? '#ff3b30' : '#e03535'
+      context.strokeStyle = palette.mapBackground
+      context.lineWidth = 1.6
+      context.fill()
+      context.stroke()
+    }
+    context.restore()
+  }
+
   context.save()
-  context.translate(width / 2, height / 2)
-  context.rotate(bearing * Math.PI / 180)
+  context.translate(localX(position.x), localY(position.z))
+  context.rotate(position.bearing * Math.PI / 180)
   context.beginPath()
   context.moveTo(0, -9)
   context.lineTo(6, 6)

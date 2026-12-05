@@ -23,6 +23,7 @@ export function readGamePalette() {
     motorcycle: color('--accent-secondary'),
     cassette: color('--accent-spark-4'),
     amber: color('--accent-spark-3'),
+    waypoint: color('--accent-spark-5'),
     glow: color('--text-strong'),
     mapBackground: color('--surface-page'),
     mapBuilding: color('--surface-strong'),

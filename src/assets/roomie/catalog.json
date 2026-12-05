@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "generator": "roomie",
+  "updatedAt": "2026-12-03T16:29:22.936Z",
+  "coordinateSystem": {
+    "up": "+Y",
+    "pivot": "bottom-center",
+    "units": "meters",
+    "defaultScale": 1
+  },
+  "models": {
+    "56c7e993cf530458c95c3a5c79fef4180efc806bed27a4a2eb2a285cd37018be": {
+      "id": "56c7e993cf530458c95c3a5c79fef4180efc806bed27a4a2eb2a285cd37018be",
+      "shortId": "56c7e993",
+      "title": "Gas Pump 2",
+      "glb": "gas-pump-2-56c7e993.glb",
+      "lists": [],
+      "dimensionsVoxels": {
+        "width": 44,
+        "height": 74,
+        "depth": 20
+      },
+      "roomieScale": 1,
+      "conversion": {
+        "metersPerVoxel": 0.025,
+        "effectiveMetersPerVoxel": 0.025
+      },
+      "dimensionsMeters": {
+        "width": 1.1,
+        "height": 1.85,
+        "depth": 0.5
+      },
+      "source": {
+        "library": "roomie",
+        "origin": "rooms.xyz",
+        "voxPath": "models/Gas Pump 2.vox",
+        "rooms": [
+          "backrooms-20261015034320217"
+        ],
+        "license": null
+      },
+      "exportedAt": "2026-12-03T09:24:11.161Z"
+    },
+    "01b387edd7fdd1b54b178edd58ef8ea7f52dd877bb2ea60db1b0bcf011d76ec1": {
+      "id": "01b387edd7fdd1b54b178edd58ef8ea7f52dd877bb2ea60db1b0bcf011d76ec1",
+      "shortId": "01b387ed",
+      "title": "Car",
+      "glb": "car-01b387ed.glb",
+      "lists": [
+        "favorites",
+        "8a747817-a3e0-4cf2-81eb-94ba73960fdb"
+      ],
+      "dimensionsVoxels": {
+        "width": 54,
+        "height": 44,
+        "depth": 125
+      },
+      "roomieScale": 1,
+      "conversion": {
+        "metersPerVoxel": 0.036,
+        "effectiveMetersPerVoxel": 0.036
+      },
+      "dimensionsMeters": {
+        "width": 1.944,
+        "height": 1.584,
+        "depth": 4.5
+      },
+      "source": {
+        "library": "roomie",
+        "origin": "rooms.xyz",
+        "voxPath": "models/Car.vox",
+        "rooms": [
+          "flat-20261113011807613",
+          "headlights-20261124062626033",
+          "lacasa-20261028111114078"
+        ],
+        "license": null
+      },
+      "exportedAt": "2026-12-03T16:29:22.935Z"
+    }
+  }
+}

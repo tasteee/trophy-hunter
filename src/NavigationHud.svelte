@@ -1,23 +1,52 @@
 <script lang="ts">
-  import { directions, drawMinimap, headingTicks, mapHeight, mapWidth, streetLabel } from './navigation'
+  import { directions, drawMinimap, formatDistance, headingTicks, mapHeight, mapWidth, streetLabel } from './navigation'
   import type { ViewPosition } from './navigation'
   import type { GamePalette } from './game-palette'
+  import type { EnemyMapMarker } from './enemy-system'
+  import type { Waypoint, WaypointRoute } from './waypoint-route'
 
-  let { position, palette }: { position: ViewPosition; palette: GamePalette } = $props()
+  let { position, palette, lowPerformance, waypoint, waypointRoute, enemies }: {
+    position: ViewPosition
+    palette: GamePalette
+    lowPerformance: boolean
+    waypoint?: Waypoint
+    waypointRoute?: WaypointRoute
+    enemies?: readonly EnemyMapMarker[]
+  } = $props()
   let canvas: HTMLCanvasElement | undefined = $state()
-  const scale = Math.min(window.devicePixelRatio || 1, 2)
+  const scale = $derived(lowPerformance ? 1 : Math.min(window.devicePixelRatio || 1, 2))
   const direction = $derived(directions[Math.round(position.bearing / 45) % directions.length])
   const location = $derived(streetLabel(position.x, position.z))
+  const waypointInfo = $derived.by(() => {
+    if (!waypoint) return undefined
+    const dx = waypoint.x - position.x
+    const dz = waypoint.z - position.z
+    const distance = Math.hypot(dx, dz)
+    const bearing = ((Math.atan2(dx, -dz) * 180 / Math.PI) + 360) % 360
+    const offset = ((bearing - position.bearing + 540) % 360) - 180
+    return {
+      distance,
+      distanceLabel: formatDistance(distance),
+      bearing,
+      offset,
+      edge: offset < -68 ? 'left' : offset > 68 ? 'right' : 'center',
+    }
+  })
+  const compassLabel = $derived(
+    waypointInfo
+      ? `Facing ${direction}, ${Math.round(position.bearing) % 360} degrees. Waypoint ${waypointInfo.distanceLabel} away at ${Math.round(waypointInfo.bearing) % 360} degrees.`
+      : `Facing ${direction}, ${Math.round(position.bearing) % 360} degrees`,
+  )
 
   $effect(() => {
     const context = canvas?.getContext('2d')
     if (!context) return
     context.setTransform(scale, 0, 0, scale, 0, 0)
-    drawMinimap(context, position, palette)
+    drawMinimap(context, position, palette, waypoint, waypointRoute, enemies)
   })
 </script>
 
-<div class="compass" role="img" aria-label={`Facing ${direction}, ${Math.round(position.bearing) % 360} degrees`}>
+<div class="compass" role="img" aria-label={compassLabel}>
   <div class="compass-scale" aria-hidden="true">
     {#each headingTicks as tick (tick)}
       {@const offset = ((tick - position.bearing + 540) % 360) - 180}
@@ -28,6 +57,17 @@
       {/if}
     {/each}
   </div>
+  {#if waypointInfo}
+    <div class={['compass-waypoint', { 'off-left': waypointInfo.edge === 'left', 'off-right': waypointInfo.edge === 'right' }]}
+      style:--offset={`${waypointInfo.offset * 2.5}px`} aria-hidden="true">
+      <span class="waypoint-head">
+        {#if waypointInfo.edge === 'left'}<span class="waypoint-arrow">‹</span>{/if}
+        <span class="waypoint-diamond"></span>
+        {#if waypointInfo.edge === 'right'}<span class="waypoint-arrow">›</span>{/if}
+      </span>
+      <span class="waypoint-distance">{waypointInfo.distanceLabel}</span>
+    </div>
+  {/if}
   <i aria-hidden="true"></i>
 </div>
 
@@ -62,7 +102,7 @@
     mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
     opacity: 0.77;
   }
-  .compass span {
+  .compass-scale span {
     position: absolute;
     bottom: 0.35rem;
     left: calc(50% + var(--offset));
@@ -70,7 +110,7 @@
     padding-bottom: 0.6rem;
     height: 1.55rem;
   }
-  .compass span::after {
+  .compass-scale span::after {
     content: '';
     position: absolute;
     left: 50%;
@@ -80,7 +120,7 @@
     background: currentColor;
     opacity: 0.7;
   }
-  .compass .major::after { height: 0.4rem; }
+  .compass-scale .major::after { height: 0.4rem; }
   .compass i {
     position: absolute;
     inset: auto auto 0 50%;
@@ -88,6 +128,51 @@
     width: 1px;
     background: var(--accent-spark-4);
     box-shadow: 0 0 4px var(--surface-page);
+  }
+  .compass-waypoint {
+    position: absolute;
+    top: -0.25rem;
+    left: clamp(1rem, calc(50% + var(--offset)), calc(100% - 1rem));
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--accent-spark-5);
+  }
+  .waypoint-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  .waypoint-diamond {
+    display: block;
+    width: 0.56rem;
+    height: 0.56rem;
+    border: 1.5px solid var(--surface-page);
+    background: var(--accent-spark-5);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px var(--accent-spark-5), 0 0 2px var(--surface-page);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: waypoint-pulse 2.4s ease-in-out infinite;
+    }
+  }
+  .waypoint-arrow {
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--accent-spark-5);
+  }
+  .waypoint-distance {
+    margin-top: 2.15rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-xs);
+    background: color-mix(in oklch, var(--surface-page) 80%, transparent);
+    color: var(--accent-spark-5);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @keyframes waypoint-pulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; box-shadow: 0 0 13px var(--accent-spark-5), 0 0 3px var(--surface-page); }
   }
   .minimap {
     position: absolute;

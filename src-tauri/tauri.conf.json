@@ -1,0 +1,25 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Reindeer Trophy Hunter",
+  "version": "../package.json",
+  "identifier": "com.tasteee.reindeer-trophy-hunter",
+  "build": {
+    "beforeDevCommand": "npm run dev -- --mode desktop --host 127.0.0.1 --port 1420 --strictPort",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Reindeer Trophy Hunter",
+        "width": 1100,
+        "height": 700
+      }
+    ]
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.ico"]
+  }
+}

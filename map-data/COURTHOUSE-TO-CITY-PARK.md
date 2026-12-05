@@ -26,7 +26,7 @@ The OpenStreetMap snapshot identifies Subway, Dollar General, Brookshire’s, St
 - Give the soccer field and baseball/softball diamonds their own labels around the general City Park map label.
 - Give the municipal pool its own model and sign. Show the loop roads, trees, and RV parking or campsites as the recreational park area beyond the pool. [Municipal pool](https://www.comanchetexas.gov/media/551#page=1) · [Park facilities](https://www.comanchechamber.org/explorecomanche)
 - Keep Indian Creek visible along the park loop and preserve the view toward the houses across it. The terrain follows USGS elevations, with an estimated bed depth and width along the mapped creek line. The bridge decks use the adjoining road elevations for their grades.
-- End the game’s park area at the fork where the road at the back branches away. Keep that road as a separate map feature and pin the exact fork when the loop is laid out in-game.
+- The current park endpoint at the back-road fork has been confirmed in play. Use it as the park limit and keep the road that branches away separate. The park approach and internal roads use 25% more pavement width.
 
 The [route reference layer](courthouse-to-city-park.geojson) includes the mapped highway approach, park entrance, internal roads, and sports and pool footprints. The westbound and Indian Creek lines are separate at the turn that still needs confirmation.
 

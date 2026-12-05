@@ -1,0 +1,486 @@
+{
+ "car": [
+  {
+   "model": "cars/family-sedan-blue-lod1.glb",
+   "family": "family-sedan",
+   "paint": "#3059a2",
+   "size": [
+    1.859,
+    1.469,
+    5.087
+   ]
+  },
+  {
+   "model": "cars/family-sedan-red-lod1.glb",
+   "family": "family-sedan",
+   "paint": "#bc2727",
+   "size": [
+    1.859,
+    1.469,
+    5.087
+   ]
+  },
+  {
+   "model": "cars/family-sedan-silver-lod1.glb",
+   "family": "family-sedan",
+   "paint": "#adafb3",
+   "size": [
+    1.859,
+    1.469,
+    5.087
+   ]
+  },
+  {
+   "model": "cars/compact-sedan-silver-lod1.glb",
+   "family": "compact-sedan",
+   "paint": "#adafb3",
+   "size": [
+    1.809,
+    1.419,
+    4.881
+   ]
+  },
+  {
+   "model": "cars/compact-sedan-teal-lod1.glb",
+   "family": "compact-sedan",
+   "paint": "#278689",
+   "size": [
+    1.809,
+    1.419,
+    4.881
+   ]
+  },
+  {
+   "model": "cars/compact-sedan-white-lod1.glb",
+   "family": "compact-sedan",
+   "paint": "#eaeae7",
+   "size": [
+    1.809,
+    1.419,
+    4.881
+   ]
+  },
+  {
+   "model": "cars/boxy-80s-sedan-blue-lod1.glb",
+   "family": "boxy-80s-sedan",
+   "paint": "#3059a2",
+   "size": [
+    1.78,
+    1.649,
+    5.08
+   ]
+  },
+  {
+   "model": "cars/boxy-80s-sedan-burgundy-lod1.glb",
+   "family": "boxy-80s-sedan",
+   "paint": "#7c1d2c",
+   "size": [
+    1.78,
+    1.649,
+    5.08
+   ]
+  },
+  {
+   "model": "cars/boxy-80s-sedan-cream-lod1.glb",
+   "family": "boxy-80s-sedan",
+   "paint": "#e5dac4",
+   "size": [
+    1.78,
+    1.649,
+    5.08
+   ]
+  },
+  {
+   "model": "cars/luxury-sedan-black-lod1.glb",
+   "family": "luxury-sedan",
+   "paint": "#242427",
+   "size": [
+    1.943,
+    1.499,
+    5.452
+   ]
+  },
+  {
+   "model": "cars/luxury-sedan-champagne-lod1.glb",
+   "family": "luxury-sedan",
+   "paint": "#c4b69e",
+   "size": [
+    1.943,
+    1.499,
+    5.452
+   ]
+  },
+  {
+   "model": "cars/luxury-sedan-silver-lod1.glb",
+   "family": "luxury-sedan",
+   "paint": "#adafb3",
+   "size": [
+    1.943,
+    1.499,
+    5.452
+   ]
+  },
+  {
+   "model": "cars/hatchback-sky-lod1.glb",
+   "family": "hatchback",
+   "paint": "#99c4e5",
+   "size": [
+    1.769,
+    1.603,
+    4.349
+   ]
+  },
+  {
+   "model": "cars/hatchback-white-lod1.glb",
+   "family": "hatchback",
+   "paint": "#eaeae7",
+   "size": [
+    1.769,
+    1.603,
+    4.349
+   ]
+  },
+  {
+   "model": "cars/hatchback-yellow-lod1.glb",
+   "family": "hatchback",
+   "paint": "#edc827",
+   "size": [
+    1.769,
+    1.603,
+    4.349
+   ]
+  },
+  {
+   "model": "cars/station-wagon-green-lod1.glb",
+   "family": "station-wagon",
+   "paint": "#386f45",
+   "size": [
+    1.859,
+    1.576,
+    5.128
+   ]
+  },
+  {
+   "model": "cars/station-wagon-red-lod1.glb",
+   "family": "station-wagon",
+   "paint": "#bc2727",
+   "size": [
+    1.859,
+    1.576,
+    5.128
+   ]
+  },
+  {
+   "model": "cars/station-wagon-woodie-lod1.glb",
+   "family": "station-wagon",
+   "paint": "#e5dac4",
+   "size": [
+    1.859,
+    1.576,
+    5.128
+   ]
+  },
+  {
+   "model": "cars/sport-wagon-green-lod1.glb",
+   "family": "sport-wagon",
+   "paint": "#386f45",
+   "size": [
+    1.869,
+    1.465,
+    5.102
+   ]
+  },
+  {
+   "model": "cars/sport-wagon-navy-lod1.glb",
+   "family": "sport-wagon",
+   "paint": "#1d2c55",
+   "size": [
+    1.869,
+    1.465,
+    5.102
+   ]
+  },
+  {
+   "model": "cars/sport-wagon-silver-lod1.glb",
+   "family": "sport-wagon",
+   "paint": "#adafb3",
+   "size": [
+    1.869,
+    1.465,
+    5.102
+   ]
+  },
+  {
+   "model": "suvs-and-off-road/luxury-suv-black-lod1.glb",
+   "family": "luxury-suv",
+   "paint": "#242427",
+   "size": [
+    2.24,
+    2.039,
+    5.602
+   ]
+  },
+  {
+   "model": "suvs-and-off-road/luxury-suv-silver-lod1.glb",
+   "family": "luxury-suv",
+   "paint": "#adafb3",
+   "size": [
+    2.24,
+    2.039,
+    5.602
+   ]
+  },
+  {
+   "model": "suvs-and-off-road/luxury-suv-white-lod1.glb",
+   "family": "luxury-suv",
+   "paint": "#eaeae7",
+   "size": [
+    2.24,
+    2.039,
+    5.602
+   ]
+  },
+  {
+   "model": "suvs-and-off-road/classic-boxy-4x4-green-white-lod1.glb",
+   "family": "classic-boxy-4x4",
+   "paint": "#386f45",
+   "size": [
+    2.126,
+    2.361,
+    4.604
+   ]
+  },
+  {
+   "model": "suvs-and-off-road/classic-boxy-4x4-orange-white-lod1.glb",
+   "family": "classic-boxy-4x4",
+   "paint": "#e58127",
+   "size": [
+    2.126,
+    2.361,
+    4.604
+   ]
+  },
+  {
+   "model": "suvs-and-off-road/classic-boxy-4x4-sky-white-lod1.glb",
+   "family": "classic-boxy-4x4",
+   "paint": "#99c4e5",
+   "size": [
+    2.126,
+    2.361,
+    4.604
+   ]
+  }
+ ],
+ "pickup": [
+  {
+   "model": "trucks/pickup-blue-lod1.glb",
+   "family": "pickup",
+   "paint": "#3059a2",
+   "size": [
+    2.226,
+    2.339,
+    5.91
+   ]
+  },
+  {
+   "model": "trucks/pickup-red-lod1.glb",
+   "family": "pickup",
+   "paint": "#bc2727",
+   "size": [
+    2.226,
+    2.339,
+    5.91
+   ]
+  },
+  {
+   "model": "trucks/pickup-white-lod1.glb",
+   "family": "pickup",
+   "paint": "#eaeae7",
+   "size": [
+    2.226,
+    2.339,
+    5.91
+   ]
+  },
+  {
+   "model": "trucks/crew-cab-pickup-blue-lod1.glb",
+   "family": "crew-cab-pickup",
+   "paint": "#3059a2",
+   "size": [
+    2.266,
+    2.391,
+    6.285
+   ]
+  },
+  {
+   "model": "trucks/crew-cab-pickup-cream-lod1.glb",
+   "family": "crew-cab-pickup",
+   "paint": "#e5dac4",
+   "size": [
+    2.266,
+    2.391,
+    6.285
+   ]
+  },
+  {
+   "model": "trucks/crew-cab-pickup-silver-lod1.glb",
+   "family": "crew-cab-pickup",
+   "paint": "#adafb3",
+   "size": [
+    2.266,
+    2.391,
+    6.285
+   ]
+  },
+  {
+   "model": "trucks/regular-cab-pickup-green-white-lod1.glb",
+   "family": "regular-cab-pickup",
+   "paint": "#386f45",
+   "size": [
+    2.246,
+    2.379,
+    6.45
+   ]
+  },
+  {
+   "model": "trucks/regular-cab-pickup-red-white-lod1.glb",
+   "family": "regular-cab-pickup",
+   "paint": "#bc2727",
+   "size": [
+    2.246,
+    2.379,
+    6.45
+   ]
+  },
+  {
+   "model": "trucks/regular-cab-pickup-white-lod1.glb",
+   "family": "regular-cab-pickup",
+   "paint": "#eaeae7",
+   "size": [
+    2.246,
+    2.379,
+    6.45
+   ]
+  },
+  {
+   "model": "trucks/heavy-duty-pickup-black-lod1.glb",
+   "family": "heavy-duty-pickup",
+   "paint": "#242427",
+   "size": [
+    2.524,
+    2.479,
+    6.5
+   ]
+  },
+  {
+   "model": "trucks/heavy-duty-pickup-red-lod1.glb",
+   "family": "heavy-duty-pickup",
+   "paint": "#bc2727",
+   "size": [
+    2.524,
+    2.479,
+    6.5
+   ]
+  },
+  {
+   "model": "trucks/heavy-duty-pickup-white-lod1.glb",
+   "family": "heavy-duty-pickup",
+   "paint": "#eaeae7",
+   "size": [
+    2.524,
+    2.479,
+    6.5
+   ]
+  },
+  {
+   "model": "trucks/classic-stepside-pickup-black-lod1.glb",
+   "family": "classic-stepside-pickup",
+   "paint": "#242427",
+   "size": [
+    2.14,
+    1.978,
+    5.402
+   ]
+  },
+  {
+   "model": "trucks/classic-stepside-pickup-red-lod1.glb",
+   "family": "classic-stepside-pickup",
+   "paint": "#bc2727",
+   "size": [
+    2.14,
+    1.978,
+    5.402
+   ]
+  },
+  {
+   "model": "trucks/classic-stepside-pickup-teal-white-lod1.glb",
+   "family": "classic-stepside-pickup",
+   "paint": "#278689",
+   "size": [
+    2.14,
+    1.978,
+    5.402
+   ]
+  },
+  {
+   "model": "trucks/dually-pickup-navy-lod1.glb",
+   "family": "dually-pickup",
+   "paint": "#1d2c55",
+   "size": [
+    2.6,
+    2.459,
+    7.08
+   ]
+  },
+  {
+   "model": "trucks/dually-pickup-silver-lod1.glb",
+   "family": "dually-pickup",
+   "paint": "#adafb3",
+   "size": [
+    2.6,
+    2.459,
+    7.08
+   ]
+  },
+  {
+   "model": "trucks/dually-pickup-white-lod1.glb",
+   "family": "dually-pickup",
+   "paint": "#eaeae7",
+   "size": [
+    2.6,
+    2.459,
+    7.08
+   ]
+  },
+  {
+   "model": "trucks/rusted-farm-truck-faded-blue-lod1.glb",
+   "family": "rusted-farm-truck",
+   "paint": "#7c90a2",
+   "size": [
+    2.226,
+    2.359,
+    6.38
+   ]
+  },
+  {
+   "model": "trucks/rusted-farm-truck-faded-green-lod1.glb",
+   "family": "rusted-farm-truck",
+   "paint": "#7c8e6c",
+   "size": [
+    2.226,
+    2.359,
+    6.38
+   ]
+  },
+  {
+   "model": "trucks/rusted-farm-truck-faded-red-lod1.glb",
+   "family": "rusted-farm-truck",
+   "paint": "#a65d50",
+   "size": [
+    2.226,
+    2.359,
+    6.38
+   ]
+  }
+ ]
+}
