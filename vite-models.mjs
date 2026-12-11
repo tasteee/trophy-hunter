@@ -48,6 +48,11 @@ export function serveModels() {
       for (const file of existsSync(grass) ? readdirSync(grass) : []) {
         if (file.endsWith('.glb') || file === 'grass-turf-albedo.png') paths.add('grass-ground-kit/' + file)
       }
+      // Door leaves are listed in src/kit/house-models.ts rather than any catalog, so include the whole folder.
+      const doors = join(modelsDir, 'door-leaves')
+      for (const file of existsSync(doors) ? readdirSync(doors) : []) {
+        if (file.endsWith('.glb')) paths.add('door-leaves/' + file)
+      }
       for (const model of paths) {
         this.emitFile({ type: 'asset', fileName: 'models/' + model, source: readFileSync(join(modelsDir, model)) })
       }
