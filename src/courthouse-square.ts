@@ -3,6 +3,7 @@ import type { Vector3Tuple } from 'three'
 import { roadRibbon, terrainPatch } from './road-ribbon'
 import { raisedWalk } from './raised-walk'
 import { buildSquareFrontages, frontageFootprint } from './square-frontages'
+import { addDoublePair } from './shop-doors'
 import { buildSquareLandmarks } from './square-landmarks'
 import { forEachTerrainTriangle, terrainHeight } from './terrain'
 import { createVoxelAssemblies, pavement, storefrontKit as kit, textSign } from './voxel-storefront'
@@ -386,10 +387,9 @@ function northHouston(scene: VoxelAssembly) {
       facade(u, 2.82, 0.1, paneWidth, frame, 0.08)
       facade(u, 1.61, 2.47, 0.065, frame, 0.12)
       facade(side * (width / 2 - 0.17), 1.54, 3.08, 0.34, wall)
-      model(kit.glassDoor, [storefrontX - (soda ? 0.045 : 0.23), y, z - side * doorWidth / 4],
-        [doorWidth / 2, soda ? 2.08 : 2.27, 0.11], yaw,
-        { '#656972': frame, ...(soda ? {} : { glass: glassDark }) })
     }
+    // The door itself is a pair of library leaves (shop-doors.ts), not a voxel slab.
+    addDoublePair([storefrontX - (soda ? 0.045 : 0.23), y, z], [0, -1], [1, 0], doorWidth, soda ? 2.08 : 2.2, true, i)
     facade(0, 2.59, 0.45, doorWidth, soda ? cream : glassDark, 0.04)
     if (sign) textSign(scene, [storefrontX + 0.13, y + 4.02, z], [width - 1.45, soda ? 0.49 : 0.72], yaw,
       sign, soda ? burgundy : '#ece1ca', soda ? cream : '#50423a')

@@ -33,6 +33,8 @@ export function serveModels() {
         ...Object.values(outdoor.assets).map(({ model }) => model),
         ...decor.models.map(({ model }) => model),
       ])
+      // The lod-1 and lod-2 files that src/model-lods.ts swaps in by distance.
+      for (const { levels } of Object.values(read('./src/model-lods.json'))) for (const model of levels) paths.add(model)
       const overrides = new URL('./src/building-overrides/', import.meta.url)
       for (const file of existsSync(overrides) ? readdirSync(overrides) : []) {
         if (!file.endsWith('.house.json')) continue

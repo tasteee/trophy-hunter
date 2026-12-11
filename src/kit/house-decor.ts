@@ -447,11 +447,14 @@ export function decorate(ctx: {
   function tree(c: Ctx, zb: number) {
     // The library's decorated fir when the library is in use; the box tree with bulbs otherwise.
     const fir = placeModel(c, 'christmas-tree', { back: SIDES, tall: false, score: cornerScore(c), jitter: 0.3 }, zb)
+      // Library houses never get the box tree: try again standing a little off the wall before giving up.
+      ?? (library.length ? placeModel(c, 'christmas-tree', { back: SIDES, insets: [0.15, 0.3, 0.5], tall: false, jitter: 0.3 }, zb) : null)
     if (fir) {
       const [tx, ty] = centre(fir.spot.rect)
       presents(c, zb, tx, ty, Math.max(fir.w, fir.d) / 2 + 0.05)
       return
     }
+    if (library.length) return
     const spot = place(c, { w: 1.1, d: 1.1, back: SIDES, tall: false, score: cornerScore(c), jitter: 0.3 })
     if (!spot) return
     const [tx, ty] = centre(spot.rect)

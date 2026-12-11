@@ -45,6 +45,7 @@
   let flying = $state(false)
   let stance = $state<PlayerStance>('stand')
   let bikeNearby = $state(false)
+  let nearDoor = $state<string | undefined>()
   let bikeCallMessage = $state('')
   let boundaryNotice = $state(false)
   let canPark = $state(false)
@@ -229,6 +230,7 @@
           onReady={() => ready = true}
           onError={() => error = 'The game could not start. Reload to try again.'}
           onNearMemory={(near) => nearMemory = near}
+          onNearDoor={(label) => nearDoor = label}
           onCollect={collect}
           onFly={(enabled) => flying = enabled}
           onStance={(next) => stance = next}
@@ -322,13 +324,12 @@
                 <span><z-kbd size="xs">Space</z-kbd> Hold 1 second to fly</span>
                 <span><z-kbd size="xs">W S</z-kbd> Fly along your view</span>
                 <span><z-kbd size="xs">Space</z-kbd> Double-tap to land</span>
-                <span><z-kbd size="xs">E</z-kbd> Collect / Pick up weapon (ammo &amp; potions auto-pickup)</span>
+                <span><z-kbd size="xs">E</z-kbd> Interact: doors, motorcycle (mount or park), cassettes, weapons. Ammo &amp; potions are picked up on touch</span>
                 <span><z-kbd size="xs">H</z-kbd> Use Health Potion</span>
                 <span><z-kbd size="xs">LMB</z-kbd> Attack / Fire / Hold to charge punch</span>
                 <span><z-kbd size="xs">RMB</z-kbd> Aim / Scope / Arc (or Bike Horn)</span>
                 <span><z-kbd size="xs">R</z-kbd> Reload</span>
                 <span><z-kbd size="xs">0</z-kbd> Fists · <z-kbd size="xs">1–7</z-kbd> / <z-kbd size="xs">Scroll</z-kbd> Switch weapon</span>
-                <span><z-kbd size="xs">F</z-kbd> Mount or park</span>
                 <span><z-kbd size="xs">M</z-kbd> Call motorcycle</span>
                 <span><z-kbd size="xs">L</z-kbd> Toggle headlight</span>
                 <span><z-kbd size="xs">Esc</z-kbd> Open map</span>
@@ -387,10 +388,12 @@
       <z-card class="prompt hud-card" kind="filled"><span><z-kbd size="xs">E</z-kbd> Collect cassette</span></z-card>
     {:else if flying}
       <z-card class="flight-hud hud-card" kind="filled"><span>Flying · Double-tap <z-kbd size="xs">Space</z-kbd> to land</span></z-card>
-    {:else if !riding && bikeNearby}
-      <z-card class="prompt hud-card" kind="filled"><span><z-kbd size="xs">F</z-kbd> Ride motorcycle</span></z-card>
     {:else if !riding && weaponHud?.nearPickupPrompt}
       <z-card class="prompt hud-card" kind="filled"><span><z-kbd size="xs">E</z-kbd> {weaponHud.nearPickupPrompt}</span></z-card>
+    {:else if !riding && nearDoor}
+      <z-card class="prompt hud-card" kind="filled"><span><z-kbd size="xs">E</z-kbd> {nearDoor}</span></z-card>
+    {:else if !riding && bikeNearby}
+      <z-card class="prompt hud-card" kind="filled"><span><z-kbd size="xs">E</z-kbd> Ride motorcycle</span></z-card>
     {/if}
     {#if !riding && !flying}
       <z-card class="motorcycle-call hud-card" kind="filled">
@@ -418,7 +421,7 @@
             <span><z-kbd size="xs">LMB</z-kbd> Shoot</span>
             <span><z-kbd size="xs">RMB</z-kbd> Aim</span>
           {/if}
-          {#if canPark}<span><z-kbd size="xs">F</z-kbd> Park</span>{/if}
+          {#if canPark}<span><z-kbd size="xs">E</z-kbd> Park</span>{/if}
         </div>
       </z-card>
     {/if}

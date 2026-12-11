@@ -21,11 +21,8 @@ const MARGIN = 16
 
 const doorKey = 'door.38x84.exterior6.v1'
 const windowKey = 'window.36x48.exterior6.v1'
-const wideKey = 'window.96x72.exterior6.v1'
-const profiles: OpeningProfiles = {
-  ...fixtureProfiles,
-  [wideKey]: { width: 384, height: 288, wall: 'wall.exterior.6in.v1', kind: 'window' },
-}
+const wideKey = 'window.96x72.exterior6.v1' // a shared kit profile now, with its own standard sill
+const profiles: OpeningProfiles = fixtureProfiles
 
 export type KitLook = { wall: string; roof: string }
 
@@ -393,7 +390,7 @@ export function buildKitBuilding(input: KitInput): KitResult | undefined {
           const key = wideGround && f === 0 ? wideKey : windowKey
           const p = profiles[key]
           const xx = key === wideKey ? x : Math.round(((k + 0.5) * L) / count - p.width / 2)
-          const z = f * floorTicks + (key === wideKey ? 64 : Math.max(MARGIN, Math.round(floorTicks * 0.3)))
+          const z = f * floorTicks + (key === wideKey ? (profiles[wideKey].sill ?? 64) : Math.max(MARGIN, Math.round(floorTicks * 0.3)))
           if (xx < MARGIN || xx + p.width > L - MARGIN) continue
           if (z + p.height > (f + 1) * floorTicks - MARGIN || z + p.height > wallH - MARGIN) continue
           if (doorX >= 0 && f === 0 && xx < doorX + profiles[doorKey].width + MARGIN * 2 && xx + p.width + MARGIN * 2 > doorX) continue

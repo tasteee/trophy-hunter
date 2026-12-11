@@ -25,6 +25,7 @@ import { metersPerSecondToMph } from './motorcycle'
 import type { PlayerStance } from './player-audio'
 import type { RacistSoundCategory } from './racist-audio'
 import { dairyQueenEntrance } from './storefronts'
+import { pickRoadSite } from './enemy-road-spawns'
 import type { CombatTargetSolver, EnemyRayHit, MeleeSweepOptions } from './weapon-system'
 import { WEAPON_SPECS, type WeaponId } from './weapons'
 
@@ -249,7 +250,14 @@ const INITIAL_SPAWNS: SoldierSpawn[] = [
 const BODY_TYPES: SoldierBodyType[] = ['short', 'standard', 'tall', 'heavy']
 const LOADOUTS: SoldierLoadout[] = ['musket', 'katana', 'grenadier']
 
-const MAX_SOLDIERS = 40
+const MAX_SOLDIERS = 52
+/** Roadside squads: small groups that appear on roads around the player and are dropped again once left far behind. */
+const ROAD_SQUAD_PREFIX = 'road-'
+const MAX_ROAD_SOLDIERS = 12
+const ROAD_SPAWN_INTERVAL_S = 4
+const ROAD_SPAWN_MIN_M = 70
+const ROAD_SPAWN_MAX_M = 210
+const ROAD_DESPAWN_M = 300
 const MAX_ENGAGED = 12
 const PLAYER_MAX_HP = 100
 const ENEMY_GRENADE_GRAVITY = 15.5
@@ -477,6 +485,61 @@ export function createEnemySystem(
   // Spawn all initial 2–5 soldier squads
   for (const s of INITIAL_SPAWNS) {
     spawnSoldier(s.squadId, s.x, s.z, s.yaw, s.bodyType, s.loadout, false, false)
+  }
+
+  let roadSquadCounter = 0
+  let roadSpawnTimer = 0
+  const isRoadSoldier = (s: SoldierEntity) => s.squadId.startsWith(ROAD_SQUAD_PREFIX)
+
+  function removeSoldier(index: number) {
+    const s = soldiers[index]
+    root.remove(s.rig.root)
+    s.rig.disposeLabel()
+    soldiers.splice(index, 1)
+  }
+
+  /** Drops roadside squads that nobody is fighting once the player is far from them, and adds new ones around the player. */
+  function updateRoadSquads(
+    dt: number, playerPos: { x: number; z: number }, forward: Vector3, riding: boolean, active: boolean,
+  ) {
+    const far = ROAD_DESPAWN_M * (riding ? 1.4 : 1)
+    const squads = new Map<string, SoldierEntity[]>()
+    for (const s of soldiers) {
+      if (!isRoadSoldier(s)) continue
+      const list = squads.get(s.squadId)
+      if (list) list.push(s)
+      else squads.set(s.squadId, [s])
+    }
+    for (const [squadId, members] of squads) {
+      const calm = members.every((s) => s.move === 'dead' || (!s.engaged && s.awareness === 'idle'))
+      if (!calm || members.some((s) => s.move !== 'dead' && Math.hypot(s.x - playerPos.x, s.z - playerPos.z) < far)) continue
+      for (let i = soldiers.length - 1; i >= 0; i--) if (soldiers[i].squadId === squadId) removeSoldier(i)
+    }
+
+    roadSpawnTimer -= dt
+    if (roadSpawnTimer > 0 || !active || inCombat) return
+    roadSpawnTimer = ROAD_SPAWN_INTERVAL_S + Math.random() * 3
+    const living = soldiers.filter((s) => isRoadSoldier(s) && s.move !== 'dead').length
+    if (living >= MAX_ROAD_SOLDIERS || soldiers.length >= MAX_SOLDIERS - 6) return
+    const reach = riding ? 1.5 : 1
+    const site = pickRoadSite(
+      playerPos.x, playerPos.z, ROAD_SPAWN_MIN_M * reach, ROAD_SPAWN_MAX_M * reach, forward.x, forward.z, 150 * reach,
+    )
+    if (!site) return
+    const count = Math.min(2 + Math.floor(Math.random() * 3), MAX_ROAD_SOLDIERS - living)
+    const squadId = `${ROAD_SQUAD_PREFIX}${roadSquadCounter++}`
+    // Standing on the road or its verge, spread along it, all turned the same loose way.
+    const yaw = Math.atan2(site.dirX, site.dirZ) + (Math.random() < 0.5 ? 0 : Math.PI) + (Math.random() - 0.5) * 0.8
+    for (let i = 0; i < count; i++) {
+      const along = (i - (count - 1) / 2) * 2.4 + (Math.random() - 0.5) * 1.2
+      const side = (Math.random() - 0.5) * (site.roadWidth * 0.8 + 4)
+      const x = site.x + site.dirX * along - site.dirZ * side
+      const z = site.z + site.dirZ * along + site.dirX * side
+      spawnSoldier(
+        squadId, x, z, yaw + (Math.random() - 0.5) * 0.5,
+        BODY_TYPES[Math.floor(Math.random() * BODY_TYPES.length)], LOADOUTS[Math.floor(Math.random() * LOADOUTS.length)], false, false,
+      )
+    }
   }
 
   function activeEngagedCount(): number {
@@ -1323,6 +1386,29 @@ export function createEnemySystem(
       return { point, normal, distance: bestDist, crit: bestCrit, killed }
     },
 
+    aimAssist(origin: Vector3, dir: Vector3, maxDist: number, cone: number) {
+      let best: { point: Vector3; angle: number; limit: number } | null = null
+      let bestRatio = 1
+      for (const s of soldiers) {
+        if (s.move === 'dead' || s.move === 'knocked_out') continue
+        const vol = getSoldierHitVolumes(s)
+        const toX = vol.bodyCenter.x - origin.x, toY = vol.bodyCenter.y + 0.12 - origin.y, toZ = vol.bodyCenter.z - origin.z
+        const dist = Math.hypot(toX, toY, toZ)
+        if (dist < 2 || dist > maxDist) continue
+        const along = (toX * dir.x + toY * dir.y + toZ * dir.z) / dist
+        if (along <= 0.9) continue
+        const angle = Math.acos(Math.min(1, along))
+        // The cone is the weapon's own, widened by the body's size at that distance, so a near target is as easy as a far one.
+        const limit = cone + Math.atan2(vol.bodyRadius * 0.6, dist)
+        const ratio = angle / limit
+        if (ratio < bestRatio) {
+          bestRatio = ratio
+          best = { point: new Vector3(vol.bodyCenter.x, vol.bodyCenter.y + 0.12, vol.bodyCenter.z), angle, limit }
+        }
+      }
+      return best
+    },
+
     notifyNearMiss(origin: Vector3, dir: Vector3, maxDist: number) {
       for (const s of soldiers) {
         if (s.move === 'dead') continue
@@ -1956,6 +2042,7 @@ export function createEnemySystem(
       playerStance: PlayerStance = 'stand',
     ): { hudDirty: boolean } {
       lastPlayerPos = playerPos
+      updateRoadSquads(dt, playerPos, playerForward, riding, active)
 
       if (banner) {
         banner.remaining -= dt

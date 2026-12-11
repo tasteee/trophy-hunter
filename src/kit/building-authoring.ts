@@ -170,7 +170,8 @@ export function applyOpening(wall: Wall, id: string, key: string, x: number, z: 
   }
   // A moved or resized door keeps its hinge and swing unless the caller says otherwise.
   const previous = wall.openings.find(current => current.id === replacing);
-  const hinge = profile.kind === 'door' ? (style ? style.hinge : previous?.hinge) : undefined;
+  // A double door hinges at both outer jambs, so it never carries a hinge side.
+  const hinge = profile.kind === 'door' && profile.leaves !== 2 ? (style ? style.hinge : previous?.hinge) : undefined;
   const swing = profile.kind === 'door' ? (style ? style.swing : previous?.swing) : undefined;
   const opening: Opening = { id, key, x, z, width: profile.width, height: profile.height,
     ...(hinge === 'left' ? { hinge } : {}), ...(swing === 'in' ? { swing } : {}) };
@@ -186,7 +187,8 @@ export function applyOpening(wall: Wall, id: string, key: string, x: number, z: 
 export function findOpeningSlot(wall: Wall, key: string, id = 'new-opening') {
   const profile = openingProfiles[key];
   if (!profile || profile.wall !== wall.profile) return undefined;
-  const z = profile.kind === 'window' ? Math.max(openingMargin, Math.min(144, wall.height - openingMargin - profile.height)) : 0;
+  const sill = profile.sill ?? 144;
+  const z = profile.kind === 'window' ? Math.max(openingMargin, Math.min(sill, wall.height - openingMargin - profile.height)) : 0;
   const middle = Math.round((wall.length - profile.width) / 2 / 4) * 4;
   for (let step = 0; step <= wall.length; step += 4) {
     for (const x of step ? [middle - step, middle + step] : [middle]) {

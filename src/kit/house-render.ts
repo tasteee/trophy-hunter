@@ -19,7 +19,10 @@ export type HouseLook = { wall: string; roof: string }
 /** Triangles of solid boxes in game metres, for a physics trimesh. */
 export type BoxMesh = { vertices: number[]; indices: number[] }
 /** A front or back door: its leaf as a mesh in world coordinates, the hinge, and how far it swings open (radians about Y). */
-export type HouseDoor = { geometry: BufferGeometry; pivot: P3; angle: number; collision: BoxMesh }
+export type HouseDoor = { geometry: BufferGeometry; pivot: P3; angle: number; collision: BoxMesh; leaf: DoorLeaf }
+/** What a library door leaf needs to stand in a door's place: the leaf's direction from the hinge and the wall's outward
+ *  direction (both unit vectors in world x/z), and the leaf envelope's width and height in metres. */
+export type DoorLeaf = { dir: [number, number]; normal: [number, number]; width: number; height: number; double: boolean }
 /** A library model standing in the house: path of its GLB, where its base-centre origin goes (game metres) and its turn about Y (radians). */
 export type HouseModel = { model: string; position: P3; yaw: number }
 export type HouseGeometry = { main: BufferGeometry; glow?: BufferGeometry; collision: BoxMesh; doors: HouseDoor[]; lights: P3[]; models: HouseModel[] }
@@ -144,11 +147,28 @@ export function renderHouse(bundle: HouseBundle, placement: Placement, baseY: nu
 
   for (const wall of bundle.draft.walls) {
     for (const s of wallSolids(wall, openingProfiles)) solid(s)
-    // Frames; the glass is left out so windows are open. Door leaves are separate, swinging meshes.
+    // Frames; the glass is left out so windows are open, except fixed storefront glass (`solidGlass`), which blocks
+    // movement but is not drawn. Door leaves are separate, swinging meshes. A leaf is one envelope solid
+    // (`<id>:leaf`, or `<id>:leaf-a` and `<id>:leaf-b` on a double door) plus optional drawn parts named
+    // `<envelope>.<part>`; the envelope gives the hinge and the whole leaf, parts included, swings and collides together.
     const open = insertSolids(wall, true, openingProfiles)
-    for (const s of insertSolids(wall, false, openingProfiles)) {
+    const closed = insertSolids(wall, false, openingProfiles)
+    const blockingGlass = new Set(wall.openings.filter((o) => openingProfiles[o.key]?.solidGlass).map((o) => `${o.id}:glass`))
+    const isLeafPart = (id: string) => /:leaf(?:-[ab])?\./.test(id)
+    for (const s of closed) {
+      if (isLeafPart(s.id)) continue
+      if (blockingGlass.has(s.id)) {
+        // The pane is only 2 ticks thick; give its collision the frame's 4 in depth so nothing slips through it.
+        const axis = s.max[0] - s.min[0] < s.max[1] - s.min[1] ? 0 : 1
+        const centre = (s.min[axis] + s.max[axis]) / 2
+        const min = [...s.min], max = [...s.max]
+        min[axis] = centre - 8
+        max[axis] = centre + 8
+        addBox(collision, min, max)
+        continue
+      }
       if (/:glass/.test(s.id)) continue
-      if (!s.id.endsWith(':leaf')) { solid(s); continue }
+      if (!/:leaf(?:-[ab])?$/.test(s.id)) { solid(s); continue }
       const o = open.find((x) => x.id === s.id)
       if (!o) { solid(s); continue }
       // The hinge is where the closed and open leaves overlap; the leaf swings from its closed direction to its open one.
@@ -159,10 +179,24 @@ export function renderHouse(bundle: HouseBundle, placement: Placement, baseY: nu
       while (angle > Math.PI) angle -= 2 * Math.PI
       while (angle < -Math.PI) angle += 2 * Math.PI
       const leaf = new Mesh3()
-      box(leaf, s.min, s.max, s.finishes.map((f, i) => surfaceOf(f, s, i)))
+      const parts = closed.filter((p) => p.id.startsWith(`${s.id}.`))
+      // A single door draws its envelope; a glass leaf draws only its frame bars, so the pane stays see-through.
+      for (const p of parts.length ? parts : [s]) box(leaf, p.min, p.max, p.finishes.map((f, i) => surfaceOf(f, p, i)))
       const leafCollision: BoxMesh = { vertices: [], indices: [] }
-      addBox(leafCollision, s.min, s.max)
-      doors.push({ geometry: leaf.geometry(), pivot: world(px, py, s.min[2]), angle, collision: leafCollision })
+      for (const p of [s, ...parts]) addBox(leafCollision, p.min, p.max)
+      const unit = (x: number, z: number): [number, number] => { const l = Math.hypot(x, z) || 1; return [x / l, z / l] }
+      const from = world(px, py, 0), toMid = world(sx, sy, 0)
+      const turn = ((wall.quarterTurn % 4) + 4) % 4
+      const [wx, wy] = [[0, 1], [-1, 0], [0, -1], [1, 0]][turn] // the wall's outside (+y in wall space), in building x/y
+      const outside = world(wx, wy, 0), wall0 = world(0, 0, 0)
+      doors.push({
+        geometry: leaf.geometry(), pivot: world(px, py, s.min[2]), angle, collision: leafCollision,
+        leaf: {
+          dir: unit(toMid[0] - from[0], toMid[2] - from[2]), normal: unit(outside[0] - wall0[0], outside[2] - wall0[2]),
+          width: Math.max(s.max[0] - s.min[0], s.max[1] - s.min[1]) * T, height: (s.max[2] - s.min[2]) * T,
+          double: /:leaf-[ab]$/.test(s.id),
+        },
+      })
     }
   }
   for (const slab of bundle.draft.slabs) solid(slabSolid(slab))

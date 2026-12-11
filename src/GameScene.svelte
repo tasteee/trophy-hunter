@@ -38,10 +38,11 @@
   import { createLurkingCreatures } from './lurking-creatures'
   import { createAtmosphere, looks, type TimeOfDay } from './atmosphere'
   import { createPostFx } from './post-fx'
+  import { installPerfProbe } from './perf-probe'
   import { createSnowfall } from './snowfall'
   import { createGrassTufts } from './grass-tufts'
 
-  let { active, collectedMemoryIds, palette, lowPerformance, waypoint, waypointRoute, cutscene, reducedMotion, onCutsceneShot, onCutsceneEnd, onReady, onError, onNearMemory, onCollect, onBike, onBikeCall, onFly, onStance, onNavigate, onBoundary, onWeaponHud, onCombatHud, onEnemyMarkers, onPickupManifest }: {
+  let { active, collectedMemoryIds, palette, lowPerformance, waypoint, waypointRoute, cutscene, reducedMotion, onCutsceneShot, onCutsceneEnd, onReady, onError, onNearMemory, onNearDoor, onCollect, onBike, onBikeCall, onFly, onStance, onNavigate, onBoundary, onWeaponHud, onCombatHud, onEnemyMarkers, onPickupManifest }: {
     active: boolean
     collectedMemoryIds: readonly string[]
     palette: GamePalette
@@ -55,6 +56,8 @@
     onReady: () => void
     onError: () => void
     onNearMemory: (near: Memory | undefined) => void
+    /** What E would do to the door the player stands by ("Open door" or "Close door"), or undefined when none is in reach. */
+    onNearDoor: (label: string | undefined) => void
     onCollect: (memory: Memory) => void
     onFly: (flying: boolean) => void
     onStance?: (stance: PlayerStance) => void
@@ -226,6 +229,7 @@
   // Full quality renders through the post pass (bloom, ink outlines, colour grade); low performance renders directly.
   const atmosphere = createAtmosphere()
   const postFx = createPostFx(renderer)
+  const removePerfProbe = installPerfProbe(renderer, threlteScene)
   // Snow falls harder, and grass clumps stand up through it, toward the high school (see snow-field.ts).
   const snowfall = createSnowfall()
   const grassTufts = createGrassTufts()
@@ -253,7 +257,8 @@
       // New chunks, houses, enemies and pickups stream in, so give anything new its shadows now and then.
       shadowScanClock = 0.5
       for (const root of [downtown.root, santaDelivery.root, lurkers.root, enemySystem.root, weaponSystem.pickupsRoot, bikeModel]) {
-        if (root) atmosphere.enableShadows(root)
+        // Only the town's props are judged by size; a character's small parts still cast with the rest of it.
+        if (root) atmosphere.enableShadows(root, root === downtown.root)
       }
     }
   }, { autoInvalidate: false })
@@ -262,6 +267,7 @@
     postFx.render(threlteScene, activeCamera.current, atmosphereTime)
   }, { stage: renderStage, autoInvalidate: false })
   onDestroy(() => {
+    removePerfProbe()
     threlteScene.fog = null
     autoRender.set(true)
     atmosphere.dispose()
@@ -738,8 +744,8 @@
       for (const door of doors) door.collider = doorCollider(door)
     }
   }
-  function toggleNearestDoor() {
-    if (!physics) return
+  function nearestDoor() {
+    if (!physics) return undefined
     const p = physics.player.translation()
     let best: (typeof downtown.doors)[number] | undefined
     let bestDistance = 2.6
@@ -747,13 +753,27 @@
       const d = Math.hypot(door.pivot.x - p.x, door.pivot.z - p.z)
       if (d < bestDistance && Math.abs(door.pivot.y + 1 - p.y) < 2.5) { best = door; bestDistance = d }
     }
-    if (!best) return
+    return best
+  }
+  let lastDoorLabel: string | undefined
+  /** Keeps the "E to open" prompt in step with the door in reach. */
+  function updateDoorPrompt() {
+    const door = !riding && !flying && !recovering ? nearestDoor() : undefined
+    const label = door ? (door.open ? 'Close door' : 'Open door') : undefined
+    if (label === lastDoorLabel) return
+    lastDoorLabel = label
+    onNearDoor(label)
+  }
+  function toggleNearestDoor(): boolean {
+    const best = nearestDoor()
+    if (!physics || !best) return false
     best.open = !best.open
     if (best.open && best.collider) {
       physics.world.removeCollider(best.collider as Rapier.Collider, true)
       best.collider = undefined
     }
     invalidate()
+    return true
   }
   function updateDoors(delta: number) {
     if (!physics) return
@@ -765,6 +785,50 @@
       door.collider = doorCollider(door)
     }
     if (moving) invalidate()
+  }
+
+  /** E: the one interaction key. Riding it parks; on foot it takes a cassette, a pickup, a door or the motorcycle, in that order. */
+  function interact() {
+    if (!physics) return
+    const position = physics.player.translation()
+    if (riding) {
+      if (Math.abs(motorcycle.speed) < parkSpeed) {
+        riding = false
+        weaponSystem.setRiding(false)
+        motorcycleAudio.dismount()
+        bikeAirborne = false
+        bikeAirPitch = 0
+        physics.controller.enableSnapToGround(0.4)
+        stopMotorcycle(motorcycle)
+        parkedPose = parkedBikePose(motorcycle.yaw)
+      }
+      return
+    }
+    if (flying) return
+    if (nearMemory && !collectedMemoryIds.includes(nearMemory.id)) {
+      onCollect(nearMemory)
+      return
+    }
+    if (weaponSystem.tryInteractPickup(position, physics.world, physics.collider, rapierModule)) return
+    if (toggleNearestDoor()) return
+    if (!bikeArrival && Math.hypot(position.x - bike.x, position.z - bike.z) <= 5.5) {
+        finishBikeCall()
+        setStance('stand')
+        riding = true
+        weaponSystem.setRiding(true)
+        motorcycleAudio.mount()
+        bikeAirborne = false
+        bikeAirPitch = 0
+        curbHopCooldown = 0
+        yaw = motorcycle.yaw
+        pitch = 0
+        verticalSpeed = 0
+        grounded = false
+        jumpsUsed = 0
+        jumpPresses = 0
+        flyReadyAt = Infinity
+        physics.player.setTranslation({ x: bike.x, y: bike.y + PLAYER_CLEARANCE, z: bike.z }, true)
+    }
   }
 
   function keyDown(event: KeyboardEvent) {
@@ -792,7 +856,6 @@
       if (['KeyQ', 'KeyE', 'ControlLeft'].includes(event.code)) { event.preventDefault(); keys.add(event.code) }
       return
     }
-    if (event.code === 'KeyE' && !event.repeat) toggleNearestDoor()
     if (recovering) return
     if (event.code === 'KeyM' && !event.repeat) callMotorcycle()
     if (event.code === 'KeyL' && !event.repeat && riding) instruments.toggleHeadlight()
@@ -814,43 +877,7 @@
         jumpPresses = Math.min(jumpPresses + 1, 2)
       }
     }
-    if (event.code === 'KeyF' && !event.repeat && physics) {
-      const position = physics.player.translation()
-      if (riding && Math.abs(motorcycle.speed) < parkSpeed) {
-        riding = false
-        weaponSystem.setRiding(false)
-        motorcycleAudio.dismount()
-        bikeAirborne = false
-        bikeAirPitch = 0
-        physics.controller.enableSnapToGround(0.4)
-        stopMotorcycle(motorcycle)
-        parkedPose = parkedBikePose(motorcycle.yaw)
-      } else if (!riding && !flying && !bikeArrival && Math.hypot(position.x - bike.x, position.z - bike.z) <= 5.5) {
-        finishBikeCall()
-        setStance('stand')
-        riding = true
-        weaponSystem.setRiding(true)
-        motorcycleAudio.mount()
-        bikeAirborne = false
-        bikeAirPitch = 0
-        curbHopCooldown = 0
-        yaw = motorcycle.yaw
-        pitch = 0
-        verticalSpeed = 0
-        grounded = false
-        jumpsUsed = 0
-        jumpPresses = 0
-        flyReadyAt = Infinity
-        physics.player.setTranslation({ x: bike.x, y: bike.y + PLAYER_CLEARANCE, z: bike.z }, true)
-      }
-    }
-    if (event.code === 'KeyE' && !event.repeat) {
-      if (nearMemory && !riding && !flying && !collectedMemoryIds.includes(nearMemory.id)) {
-        onCollect(nearMemory)
-      } else if (physics && !riding && !flying) {
-        weaponSystem.tryInteractPickup(physics.player.translation(), physics.world, physics.collider, rapierModule)
-      }
-    }
+    if (event.code === 'KeyE' && !event.repeat) interact()
     if (!flying && !event.repeat) {
       if (event.code === 'KeyH') weaponSystem.useHealthPotion()
       else if (event.code === 'KeyR') weaponSystem.startReload()
@@ -1277,6 +1304,7 @@
       onBike(riding, nearby, canPark)
     }
 
+    updateDoorPrompt()
     let closestMemory: Memory | undefined
     let maxTapeDistance = 2.25
     if (!recovering && !riding && !flying && rapierModule) {

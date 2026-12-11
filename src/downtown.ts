@@ -11,7 +11,8 @@ import { buildingLook } from './building-style'
 import { buildKitBuilding, type KitSpec } from './kit/kit-building'
 import { useBuildingPatterns } from './kit/materials'
 import type { BoxMesh } from './kit/house-render'
-import { placeHouseModel } from './kit/house-models'
+import { attachDoorLeaf, buildStaticDoors, placeHouseModel } from './kit/house-models'
+import { shopDoors } from './shop-doors'
 import { buildWorldModels } from './world-models'
 import { buildCityPool } from './city-pool'
 import { isPoolBuilding } from './city-pool-layout'
@@ -385,6 +386,8 @@ export function buildDowntown(palette: GamePalette, invalidate: () => void) {
   }
   const outdoor = buildWorldModels(customBuildings.flatMap((building) => 'trees' in building ? building.trees : []), invalidate)
   root.add(outdoor.root)
+  const shopLeaves = buildStaticDoors(shopDoors, invalidate)
+  root.add(shopLeaves.root)
   for (const building of customBuildings) {
     const [x, z] = building.center
     getChunk(x, z).group.add(building.root)
@@ -455,7 +458,9 @@ export function buildDowntown(palette: GamePalette, invalidate: () => void) {
           group.position.set(...d.pivot)
           const leaf = d.geometry.clone()
           leaf.translate(-d.pivot[0], -d.pivot[1], -d.pivot[2])
-          group.add(new Mesh(leaf, materials.buildings))
+          const slab = new Mesh(leaf, materials.buildings)
+          group.add(slab)
+          attachDoorLeaf(group, slab, d.leaf, d.pivot[0] * 31 + d.pivot[2] * 17, invalidate)
           chunk.group.add(group)
           ;(chunk.doors ??= []).push(group)
           return { group, angle: d.angle, open: false, current: 0, pivot: new Vector3(...d.pivot),
@@ -521,6 +526,7 @@ export function buildDowntown(palette: GamePalette, invalidate: () => void) {
       lastZ = z
       lastLowPerformance = lowPerformance
       outdoor.updateVisibility(x, z, lowPerformance)
+      shopLeaves.update(x, z)
       const onCorridor = nearHighway(x, z, 48)
       const localRadius = lowPerformance ? lowDetailRadius : detailRadius
       const corridorRadius = lowPerformance ? lowCorridorRadius : Infinity

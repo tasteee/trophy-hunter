@@ -14,6 +14,9 @@ const partition = 'wall.partition.4in.v1';
 const doorKey = 'door.38x84.exterior6.v1';
 const windowKey = 'window.36x48.exterior6.v1';
 const alternateWindowKey = 'window.36x48.exterior6.dark.v1';
+const doubleDoorKey = 'door.76x84.exterior6.v1';
+const restaurantWindowKey = 'window.96x60.exterior6.v1';
+const displayWindowKey = 'window.96x72.exterior6.v1';
 
 export interface Opening {
   id: string;
@@ -44,6 +47,18 @@ export interface OpeningProfile {
   wall: Wall['profile'];
   kind: 'door' | 'window' | 'passage' | 'slider';
   frame?: 'frame' | 'dark-frame';
+  /**
+   * Doors only. 2 is a double door: one fixed frame with no centre post and two glass leaves, each hinged at its
+   * own outer jamb and swinging on its own. Omitted means one leaf.
+   */
+  leaves?: 1 | 2;
+  /** Windows only. The standard sill above the finished floor, in ticks, used when the editor first places one. */
+  sill?: number;
+  /**
+   * Windows only. The pane is fixed glass that blocks movement (storefronts) instead of an open gap. The game
+   * treats it as collision only and does not draw it, so the view through the window stays clear.
+   */
+  solidGlass?: boolean;
 }
 
 export type OpeningProfiles = Readonly<Record<string, OpeningProfile>>;
@@ -51,6 +66,10 @@ export const fixtureProfiles: OpeningProfiles = {
   [doorKey]: { width: 152, height: 336, wall: exterior, kind: 'door' },
   [windowKey]: { width: 144, height: 192, wall: exterior, kind: 'window' },
   [alternateWindowKey]: { width: 144, height: 192, wall: exterior, kind: 'window', frame: 'dark-frame' },
+  // Commercial starter openings. Every head is at 84 in above the finished floor, the same as the doors.
+  [doubleDoorKey]: { width: 304, height: 336, wall: exterior, kind: 'door', leaves: 2 },
+  [restaurantWindowKey]: { width: 384, height: 240, wall: exterior, kind: 'window', sill: 96, solidGlass: true },
+  [displayWindowKey]: { width: 384, height: 288, wall: exterior, kind: 'window', sill: 48, solidGlass: true },
 };
 
 interface Slab {
@@ -97,6 +116,9 @@ const exteriorThickness = 24;
 export const openingMargin = 16;
 const margin = openingMargin;
 const landingFront = -432;
+/** Double-door leaf frame bars: side stiles and top rail 4 in wide, bottom rail 10 in tall. */
+const leafStile = 16;
+const leafKick = 40;
 
 export function createRoom({
   width = 576, windowX = 240, outside = 'siding', ceiling = 'ceiling',
@@ -206,6 +228,9 @@ export function validateWall(wall: Wall, profiles = fixtureProfiles) {
       || (opening.swing !== undefined && opening.swing !== 'in' && opening.swing !== 'out')) {
       throw new FixtureError(`Opening ${opening.id} has an unknown hinge or swing.`);
     }
+    if (opening.hinge !== undefined && profile.leaves === 2) {
+      throw new FixtureError(`Double door ${opening.id} hinges at both outer jambs, so it has no hinge side.`);
+    }
     if (!Number.isSafeInteger(opening.x) || !Number.isSafeInteger(opening.z)) {
       throw new FixtureError(`Opening ${opening.id} must use whole ticks.`);
     }
@@ -299,7 +324,30 @@ export function insertSolids(wall: Wall, open: boolean, profiles = fixtureProfil
       box('right', [right, -8, z], [end, 8, top]),
       box('head', [left, -8, clearTop], [right, 8, top]),
     ];
-    if (door) {
+    if (door && profile.leaves === 2) {
+      // Double door: two leaves meet at the middle of the opening and each turns about its own outer jamb. There is no
+      // centre post, so with both open the whole jamb-to-jamb width is clear. Each leaf is a full-size glass envelope
+      // (it carries the collision and the hinge) plus drawn frame bars. Open, only the envelopes are emitted.
+      const side = swing === 'in' ? -1 : 1;
+      const middle = left + Math.floor((right - left) / 2);
+      const leaves = [
+        { name: 'leaf-a', from: left, to: middle, hingeAt: left, hingeOutside: -4 },
+        { name: 'leaf-b', from: middle, to: right, hingeAt: right, hingeOutside: 4 },
+      ];
+      for (const { name, from, to, hingeAt, hingeOutside } of leaves) {
+        if (open) {
+          solids.push(box(name, [hingeAt, side * 8, z], [hingeAt + hingeOutside, side * (8 + to - from), clearTop], uniform('glass')));
+          continue;
+        }
+        solids.push(box(name, [from, side * 8, z], [to, side * 12, clearTop], uniform('glass')));
+        const bar = (part: string, x0: number, z0: number, x1: number, z1: number) =>
+          solids.push(box(`${name}.${part}`, [x0, side * 8, z0], [x1, side * 12, z1]));
+        bar('stile-a', from, z, from + leafStile, clearTop);
+        bar('stile-b', to - leafStile, z, to, clearTop);
+        bar('rail-top', from + leafStile, clearTop - leafStile, to - leafStile, clearTop);
+        bar('rail-bottom', from + leafStile, z, to - leafStile, z + leafKick);
+      }
+    } else if (door) {
       // The leaf rotates about its hinge jamb. Outside is +Y in wall space, so it swings
       // toward +Y by default or toward -Y when it opens inward.
       const side = swing === 'in' ? -1 : 1;

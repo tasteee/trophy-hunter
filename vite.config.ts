@@ -4,6 +4,8 @@ import { defineConfig } from 'vite'
 import { serveModels } from './vite-models.mjs'
 
 export default defineConfig(({ mode }) => ({
+  // GitHub Pages serves the game from /<repo>/; the Pages workflow sets VITE_BASE. Dev and Tauri keep '/'.
+  base: process.env.VITE_BASE || '/',
   cacheDir: mode === 'desktop' ? 'node_modules/.vite-desktop' : undefined,
   plugins: [svelte(), serveModels()],
   server: {

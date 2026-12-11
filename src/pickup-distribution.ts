@@ -1,7 +1,12 @@
-import { centralHouseApproach } from './central-avenue-house'
+import { centralHouseApproach, isCentralHouse } from './central-avenue-house'
 import { isCourthouseServiceRoad } from './courthouse-square'
 import data from './downtown.json'
-import { dairyQueenEntrance } from './storefronts'
+import { dairyQueenEntrance, replacesStorefrontFootprint } from './storefronts'
+import { isPoolBuilding } from './city-pool-layout'
+import { hasReferenceBuilding } from './east-central-storefronts'
+import { modeledParkBuildings } from './park-details'
+import { hasModeledFrontage } from './square-frontages'
+import { terrainHeight } from './terrain'
 import type { AmmoType, WeaponId, WorldPickupDef } from './weapons'
 
 type BBox = { minX: number; maxX: number; minZ: number; maxZ: number; rings: number[][][] }
@@ -202,6 +207,16 @@ export function generatePickupManifest(validate: PickupValidator, seed = PICKUP_
     return true
   }
 
+  /** Loot inside a building. The kit house floor is not in the physics world until the house is built, so it is not probed. */
+  function acceptIndoor(loot: WorldPickupDef, region: string, floorY: number) {
+    const reject = (reason: string) => { rejected[reason] = (rejected[reason] ?? 0) + 1; return false }
+    if (!isInsidePlayableBoundary(loot.x, loot.z)) return reject('boundary')
+    if (isNearCreek(loot.x, loot.z)) return reject('creek')
+    if (placements.some((other) => distance(loot, other) < 9)) return reject('pickup spacing')
+    placements.push({ ...loot, region, placement: 'surprise', groundY: floorY, restockSeconds: restockSeconds[loot.kind] })
+    return true
+  }
+
   for (const { region, ...loot } of fixed) {
     const nearest = playableRoads.map((road) => closestPointOnRoad(loot, road))
       .sort((a, b) => distance(a, loot) - distance(b, loot))
@@ -245,5 +260,122 @@ export function generatePickupManifest(validate: PickupValidator, seed = PICKUP_
     }
   }
 
+  scatterTownLoot(seed, random, accept, acceptIndoor, shortages)
+
   return { version: PICKUP_LAYOUT_VERSION, seed, placements, shortages, rejected }
+}
+
+// ---- Loot across the whole town: indoors, in yards, parking lots and the park ------------------------------------
+
+type Site = 'indoor' | 'yard' | 'lot' | 'park'
+/** How many of each, and what share of them are weapons / health (the rest is ammo). */
+const scatterPlan: Record<Site, { count: number; weapon: number; health: number }> = {
+  indoor: { count: 80, weapon: 0.3, health: 0.22 },
+  yard: { count: 80, weapon: 0.2, health: 0.2 },
+  lot: { count: 45, weapon: 0.25, health: 0.2 },
+  park: { count: 45, weapon: 0.2, health: 0.2 },
+}
+const scatterWeapons: Array<[WeaponId, number]> = [['pistol', 3], ['shotgun', 3], ['machine-gun', 2], ['sniper', 1.2], ['crossbow', 2], ['katana', 0.8]]
+const scatterAmmo: Array<[AmmoType, number]> = [['pistol', 4], ['shotgun', 3], ['rifle', 3], ['sniper', 1.4], ['arrow', 2], ['grenade', 1.2]]
+const cityPark = { x: -1215, z: 620, radius: 200 }
+
+function weighted<T>(table: Array<[T, number]>, random: () => number): T {
+  let roll = random() * table.reduce((sum, [, w]) => sum + w, 0)
+  for (const [item, w] of table) { roll -= w; if (roll <= 0) return item }
+  return table[table.length - 1][0]
+}
+
+function ringArea(ring: number[][]) {
+  let sum = 0
+  for (let i = 0; i < ring.length - 1; i++) sum += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]
+  return Math.abs(sum) / 2
+}
+
+function distanceToRing(x: number, z: number, ring: number[][]) {
+  let best = Infinity
+  for (let i = 0; i < ring.length - 1; i++) {
+    best = Math.min(best, pointToSegDistSq(x, z, ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1]))
+  }
+  return Math.sqrt(best)
+}
+
+let townBuildingCache: Array<(typeof data.buildings)[number] & { area: number }> | undefined
+/** Ordinary buildings: not a hand-built landmark, big enough to walk into. */
+function townBuildings() {
+  return townBuildingCache ??= data.buildings.filter((b) => {
+    if (b.landmark || b.courthouse) return false
+    if (hasReferenceBuilding(b.buildingId) || modeledParkBuildings.has(b.buildingId)) return false
+    if (isCentralHouse(b.center) || isPoolBuilding(b.center) || replacesStorefrontFootprint(b.center) || hasModeledFrontage(b.center)) return false
+    const area = ringArea(b.rings[0])
+    return area >= 35 && area <= 4000
+  }).map((b) => ({ ...b, area: ringArea(b.rings[0]) }))
+}
+
+/** Where a kit house's floor sits (see downtown.ts: the high side of the lot, not the lowest corner). */
+function floorOf(ring: number[][], center: number[]) {
+  const samples = [...ring.map(([x, z]) => terrainHeight(x, z)), terrainHeight(center[0], center[1])].sort((a, b) => a - b)
+  return samples[Math.floor((samples.length - 1) * 0.75)]
+}
+
+function scatterTownLoot(
+  seed: number, random: () => number,
+  accept: (loot: WorldPickupDef, region: string, placement: PickupPlacement['placement'], approach: Point) => boolean,
+  acceptIndoor: (loot: WorldPickupDef, region: string, floorY: number) => boolean, shortages: string[],
+) {
+  const buildings = townBuildings()
+  const big = buildings.filter((b) => b.area >= 250)
+  const houses = buildings.filter((b) => b.area < 250 || b.height <= 7)
+  const nearestRoadPoint = (point: Point) => playableRoads.map((road) => closestPointOnRoad(point, road))
+    .sort((a, b) => distance(a, point) - distance(b, point))[0]
+  const pick = (site: Site): Loot => {
+    const plan = scatterPlan[site]
+    const roll = random()
+    if (roll < plan.weapon) return { kind: 'weapon', weaponId: weighted(scatterWeapons, random) }
+    if (roll < plan.weapon + plan.health) return { kind: 'health' }
+    return { kind: 'ammo', ammoType: weighted(scatterAmmo, random) }
+  }
+  const onRoad = (point: Point) => playableRoads.some((road) => distance(point, closestPointOnRoad(point, road)) < road.width / 2 + 0.6)
+
+  for (const site of Object.keys(scatterPlan) as Site[]) {
+    const wanted = scatterPlan[site].count
+    let made = 0
+    for (let attempt = 0; attempt < wanted * 40 && made < wanted; attempt++) {
+      const id = `pickup-${PICKUP_LAYOUT_VERSION}-${seed}-${site}-${made}`
+      const item = pick(site)
+      if (site === 'indoor') {
+        const b = buildings[Math.floor(random() * buildings.length)]
+        const ring = b.rings[0]
+        let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity
+        for (const [x, z] of ring) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z) }
+        const x = minX + random() * (maxX - minX), z = minZ + random() * (maxZ - minZ)
+        if (!pointInRing(x, z, ring) || distanceToRing(x, z, ring) < 1.6) continue
+        if (acceptIndoor({ id, ...item, x, z }, 'town-indoor', floorOf(ring, b.center))) made++
+        continue
+      }
+      let point: Point
+      if (site === 'park') {
+        const angle = random() * Math.PI * 2, r = Math.sqrt(random()) * cityPark.radius
+        point = { x: cityPark.x + Math.cos(angle) * r, z: cityPark.z + Math.sin(angle) * r }
+        if (onRoad(point)) continue
+      } else {
+        const pool = site === 'lot' ? big : houses
+        if (!pool.length) continue
+        const b = pool[Math.floor(random() * pool.length)]
+        const ring = b.rings[0]
+        const i = Math.floor(random() * (ring.length - 1))
+        const [ax, az] = ring[i], [bx, bz] = ring[i + 1]
+        const length = Math.hypot(bx - ax, bz - az)
+        if (length < 4) continue
+        const along = 0.2 + random() * 0.6
+        let nx = -(bz - az) / length, nz = (bx - ax) / length
+        const mx = ax + (bx - ax) * along, mz = az + (bz - az) * along
+        if (pointInRing(mx + nx * 0.5, mz + nz * 0.5, ring)) { nx = -nx; nz = -nz }
+        const out = site === 'lot' ? 6 + random() * 9 : 2.8 + random() * 4.5
+        point = { x: mx + nx * out, z: mz + nz * out }
+        if (onRoad(point)) continue
+      }
+      if (accept({ id, ...item, ...point }, `town-${site}`, site === 'park' ? 'exploration' : 'contextual', nearestRoadPoint(point))) made++
+    }
+    if (made < wanted) shortages.push(`town-${site}: ${wanted - made} of ${wanted} unfilled`)
+  }
 }

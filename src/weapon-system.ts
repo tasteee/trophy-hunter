@@ -48,6 +48,14 @@ const GRENADE_UP_BIAS = 4.2
 const GRENADE_FUSE = 2.3
 const PICKUP_INTERACT_RANGE = 3.2
 const AUTO_PICKUP_RANGE = 2.35
+/** Ranged weapons (guns and the crossbow) you can carry at once. Grenades do not count. */
+const MAX_RANGED = 2
+/** Melee weapons you can carry at once; a second katana is not another weapon, it makes the first one dual-wielded. */
+const MAX_MELEE = 1
+/** Aim assist: a small pull on shots, and a little slowing of the look, while aiming down sights or through a scope. */
+const AIM_ASSIST_CONE = { ads: 0.05, scope: 0.03 }
+const AIM_ASSIST_PULL = { ads: 0.5, scope: 0.4 }
+const AIM_ASSIST_SLOW = 0.3
 const ARC_MAX_POINTS = 64
 
 export type WeaponHitEvent = {
@@ -79,6 +87,8 @@ export type CombatTargetSolver = {
   notifyNearMiss(origin: Vector3, dir: Vector3, maxDist: number): void
   meleeSweep(origin: Vector3, dir: Vector3, range: number, damage: number, options?: MeleeSweepOptions): EnemyRayHit | null
   explosionHit(center: Vector3, radius: number, maxDamage: number): { hitAny: boolean; kills: number }
+  /** The living enemy nearest to where `dir` points, if it is within `cone` radians (plus its own width) and `maxDist` metres. */
+  aimAssist?(origin: Vector3, dir: Vector3, maxDist: number, cone: number): { point: Vector3; angle: number; limit: number } | null
 }
 
 export type WeaponStepResult = {
@@ -164,6 +174,12 @@ export function createWeaponSystem(
   const progress = loadWeaponProgress()
   const owned = new Set(progress.owned)
   let katanaCount = progress.katanaCount
+  const carriedOfKind = (kind: 'gun' | 'melee') => [...owned].filter((id) => id !== 'fists' && WEAPON_SPECS[id].kind === kind)
+  // Old saves may carry more than the loadout allows: keep the most recently picked up.
+  for (const [kind, max] of [['gun', MAX_RANGED], ['melee', MAX_MELEE]] as const) {
+    for (const id of carriedOfKind(kind).slice(0, Math.max(0, carriedOfKind(kind).length - max))) owned.delete(id)
+  }
+  if (!owned.has('katana')) katanaCount = 0
   let healthPotions = progress.healthPotions
   const { mag, reserve, collected } = progress
   let equipped: WeaponId | null = progress.equipped
@@ -578,6 +594,18 @@ export function createWeaponSystem(
     return !world.castRay(ray, distance - 0.05, true, RapierMod.QueryFilterFlags.EXCLUDE_SENSORS, undefined, playerCollider)
   }
 
+  /**
+   * The weapon you would put down to pick this one up, or null when there is room. You carry two ranged weapons and one
+   * melee weapon; grenades are free. The one in your hands goes first, else the one you have carried longest.
+   */
+  function weaponToSwapFor(id: WeaponId): WeaponId | null {
+    const kind = WEAPON_SPECS[id].kind
+    if (kind !== 'gun' && kind !== 'melee') return null
+    const held = carriedOfKind(kind)
+    if (held.length < (kind === 'gun' ? MAX_RANGED : MAX_MELEE)) return null
+    return equipped && held.includes(equipped) ? equipped : held[0]
+  }
+
   function collectPickup(pickup: PickupRuntime, silentFull = false): boolean {
     const { def } = pickup
     if (pickup.availableAt === null || pickup.availableAt > Date.now()) return false
@@ -612,12 +640,18 @@ export function createWeaponSystem(
         return finishPickup(pickup, `+${added} ${ammo.name}`)
       }
 
+      const swapped = weaponToSwapFor(def.weaponId)
+      if (swapped) {
+        owned.delete(swapped)
+        if (swapped === 'katana') katanaCount = 0
+      }
       owned.add(def.weaponId)
       if (spec.kind === 'gun') mag[def.weaponId] = spec.magSize
       const added = spec.ammoType ? addAmmo(spec.ammoType, def.amount ?? spec.pickupReserve) : 0
       equip(def.weaponId, true)
       const ammoText = added && spec.ammoType ? ` (+${added} ${AMMO_SPECS[spec.ammoType].shortName})` : ''
-      return finishPickup(pickup, `Picked up ${spec.name}${ammoText}`, true)
+      const swapText = swapped ? ` · dropped ${WEAPON_SPECS[swapped].name}` : ''
+      return finishPickup(pickup, `Picked up ${spec.name}${ammoText}${swapText}`, true)
     }
 
     if (def.kind === 'ammo' && def.ammoType) {
@@ -971,6 +1005,33 @@ export function createWeaponSystem(
     hudDirty = true
   }
 
+  let assistSlow = 0
+  /**
+   * The aim assist for the weapon in hand: where to nudge the shot, and how hard. Only while aiming down sights or scoped,
+   * only at an enemy near the crosshair, and only when nothing solid is between you.
+   */
+  function aimAssistFor(
+    camera: PerspectiveCamera, forward: Vector3, world: Rapier.World, playerCollider: Rapier.Collider, RapierMod: typeof Rapier,
+  ): { toward: Vector3; pull: number; closeness: number } | null {
+    if (!equipped || !targets?.aimAssist || adsAmount < 0.5) return null
+    const spec = WEAPON_SPECS[equipped]
+    if (spec.kind !== 'gun' || spec.aimMode === 'none') return null
+    const mode = scoped ? 'scope' : 'ads'
+    const found = targets.aimAssist(camera.position, forward, spec.range, AIM_ASSIST_CONE[mode])
+    if (!found) return null
+    const toward = found.point.clone().sub(camera.position)
+    const dist = toward.length()
+    toward.divideScalar(dist || 1)
+    const ray = new RapierMod.Ray(
+      { x: camera.position.x, y: camera.position.y, z: camera.position.z }, { x: toward.x, y: toward.y, z: toward.z },
+    )
+    const blocker = world.castRay(ray, dist, true, undefined, undefined, playerCollider)
+    if (blocker && blocker.timeOfImpact < dist - 0.7) return null
+    // Strongest right on the crosshair, fading to nothing at the edge of the cone.
+    const closeness = Math.max(0, 1 - found.angle / found.limit)
+    return { toward, pull: AIM_ASSIST_PULL[mode] * adsAmount * (0.35 + 0.65 * closeness), closeness }
+  }
+
   function fireCurrentWeapon(
     camera: PerspectiveCamera,
     world: Rapier.World,
@@ -1089,6 +1150,8 @@ export function createWeaponSystem(
     const pellets = spec.pellets ?? 1
 
     const baseForward = new Vector3(0, 0, -1).applyQuaternion(camera.quaternion).normalize()
+    const assist = aimAssistFor(camera, baseForward, world, playerCollider, RapierMod)
+    if (assist) baseForward.lerp(assist.toward, assist.pull).normalize()
     tempRight.set(1, 0, 0).applyQuaternion(camera.quaternion).normalize()
     tempUp.set(0, 1, 0).applyQuaternion(camera.quaternion).normalize()
 
@@ -1794,7 +1857,9 @@ export function createWeaponSystem(
           const dy = Math.abs(p.baseY - playerPos.y)
           if (dy < 2.6) {
             // Auto-pickup ammo & health potions when walking over them
-            if ((p.def.kind === 'ammo' || p.def.kind === 'health') && horizSq <= autoRangeSq) {
+            const topsUpOwnedGun = p.def.kind === 'weapon' && !!p.def.weaponId && p.def.weaponId !== 'katana'
+              && owned.has(p.def.weaponId) && !!WEAPON_SPECS[p.def.weaponId].ammoType
+            if ((p.def.kind === 'ammo' || p.def.kind === 'health' || topsUpOwnedGun) && horizSq <= autoRangeSq) {
               if (collectPickup(p, true)) continue
             }
             // Show manual E pickup prompt for weapons within interact range
@@ -1814,7 +1879,8 @@ export function createWeaponSystem(
                     nearestPrompt = wSpec.kind === 'gun' ? `Take ammo from ${name}` : `Pick up ${name}`
                   }
                 } else {
-                  nearestPrompt = `Pick up ${name}`
+                  const swap = weaponToSwapFor(p.def.weaponId)
+                  nearestPrompt = swap ? `Swap ${WEAPON_SPECS[swap].name} for ${name}` : `Pick up ${name}`
                 }
               }
             }
@@ -2112,9 +2178,18 @@ export function createWeaponSystem(
       const targetFov = spec && spec.aimMode !== 'none'
         ? MathUtils.lerp(68, spec.adsFov, adsAmount)
         : 68
-      const sensitivityScale = spec && spec.aimMode !== 'none'
+      let sensitivityScale = spec && spec.aimMode !== 'none'
         ? MathUtils.lerp(1, spec.adsSensitivity, adsAmount)
         : 1
+      // Aim assist, look slowing: the view eases a little as the crosshair passes over an enemy.
+      let slowTarget = 0
+      if (active && !riding && !flying && world && playerCollider && RapierMod && adsAmount >= 0.5) {
+        tempForward.set(0, 0, -1).applyQuaternion(camera.quaternion).normalize()
+        const assist = aimAssistFor(camera, tempForward, world, playerCollider, RapierMod)
+        if (assist) slowTarget = assist.closeness
+      }
+      assistSlow += (slowTarget - assistSlow) * (1 - Math.exp(-10 * dt))
+      sensitivityScale *= 1 - AIM_ASSIST_SLOW * assistSlow
 
       const shakeOffsetX = shakeIntensity > 0.001 ? (Math.random() - 0.5) * shakeIntensity : 0
       const shakeOffsetY = shakeIntensity > 0.001 ? (Math.random() - 0.5) * shakeIntensity : 0

@@ -1,7 +1,8 @@
 import {
   BackSide, Color, DirectionalLight, Fog, HemisphereLight, Matrix4, Mesh, MeshBasicMaterial, Object3D,
-  ShaderMaterial, SphereGeometry, Vector3,
+  ShaderMaterial, Sphere, SphereGeometry, Vector3,
 } from 'three'
+import { flags, onFlagsChange } from './perf-flags'
 
 // The sky, the moon (or sun) that lights the town and casts its shadows, and the fill light under it.
 // Each time of day is a full look: light colours and angle, sky gradient, fog, and the grade the post pass applies.
@@ -217,9 +218,24 @@ export function createAtmosphere() {
     target.updateMatrixWorld()
   }
 
-  // Shadows on everything solid; glow and sprite-like meshes neither cast nor take them.
-  const seen = new WeakSet<Object3D>()
-  function enableShadows(root: Object3D) {
+  // Shadows on everything solid; glow and sprite-like meshes neither cast nor take them. With `smallProps` the town's
+  // little things (a chandelier, a picture frame, a flower) take shadows but do not cast them: at a 6.8 cm shadow texel
+  // they add nothing a player can see, and each costs a draw call in the shadow pass.
+  let seen = new WeakSet<Object3D>()
+  onFlagsChange(() => { seen = new WeakSet() })
+  const sphere = new Sphere()
+  /** World radius of the prop a mesh belongs to: a radius recorded on it or an ancestor, else its own bounds. */
+  function propRadius(mesh: Mesh) {
+    for (let object: Object3D | null = mesh; object; object = object.parent) {
+      if (typeof object.userData.shadowRadius === 'number') return object.userData.shadowRadius as number
+    }
+    const geometry = mesh.geometry
+    if (!geometry.boundingSphere) geometry.computeBoundingSphere()
+    if (!geometry.boundingSphere) return Infinity
+    mesh.updateWorldMatrix(true, false)
+    return sphere.copy(geometry.boundingSphere).applyMatrix4(mesh.matrixWorld).radius
+  }
+  function enableShadows(root: Object3D, smallProps = false) {
     root.traverse((object) => {
       if (seen.has(object)) return
       seen.add(object)
@@ -227,8 +243,10 @@ export function createAtmosphere() {
       if (!mesh.isMesh) return
       const material = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material
       if (!material || material instanceof MeshBasicMaterial || material.transparent) return
-      mesh.castShadow = true
       mesh.receiveShadow = true
+      // world-models.ts decides for its own instanced meshes, which change with the camera.
+      if (mesh.userData.shadowManaged) return
+      mesh.castShadow = !(smallProps && flags.smallShadows && propRadius(mesh) < flags.smallRadius)
     })
   }
 

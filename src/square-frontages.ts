@@ -5,6 +5,7 @@ import { raisedWalk } from './raised-walk'
 import { terrainHeight } from './terrain'
 import { createVoxelAssemblies, textSign } from './voxel-storefront'
 import type { VoxelAssembly } from './voxel-storefront'
+import { addDoublePair } from './shop-doors'
 
 type Point = [number, number]
 type Style = 'arch' | 'italian' | 'brick' | 'timber' | 'transom' | 'metal' | 'porch' | 'boarded'
@@ -220,9 +221,9 @@ function streetFront(scene: VoxelAssembly, edge: number, yaw: number, bays: Bay[
       const display = style === 'boarded' ? '#875737' : windowGlass
       const doorWidth = 1.48
       part(u, 1.59, 0.035, span - 0.32, 2.92, 0.11, frame)
-      part(u, 1.21, 0.106, doorWidth, 2.23, 0.055, style === 'boarded' ? '#79482e' : '#4a4136')
-      part(u, 1.55, 0.145, doorWidth - 0.22, 1.24, 0.035, display)
-      part(u, 1.25, 0.169, 0.042, 2.16, 0.035, frame)
+      // The door itself is a pair of library leaves (shop-doors.ts), not a drawn slab.
+      const [dx, dy, dz] = at(u, 0.1, 0.08)
+      addDoublePair([dx, dy, dz], sin ? [0, -sin] : [cos, 0], [sin, cos], doorWidth, 2.1, style !== 'boarded', i + Math.round(edge))
       for (const side of [-1, 1]) {
         const pane = (span - doorWidth - 0.58) / 2
         const x = u + side * (doorWidth + pane + 0.16) / 2
